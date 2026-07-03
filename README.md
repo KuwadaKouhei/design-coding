@@ -135,6 +135,18 @@ CLAUDE.md生成で作成・更新した `docs/`（とルートの `CLAUDE.md`）
 /plugin install design-coding@kuwada-plugins
 ```
 
+## 同梱フック（ガードレール）
+
+ワークフローの禁止事項をプロンプト任せにせず、ツールレベルで強制する PreToolUse フック（`hooks/`）を同梱しています。
+
+| フック | 対象ツール | 動作 |
+|---|---|---|
+| `block-env-access.sh` | Read / Edit / Write | `.env` 系ファイルへのアクセスを拒否（`.env.example` 等のテンプレートは許可） |
+| `guard-git-workflow.sh` | Bash | `gh pr merge`・main/master 上の `git merge` を拒否（マージは人間が行う）。main/master 上の `git commit` は確認ダイアログを出す（ドキュメント作成フェーズの例外コミットのみ承認して通す） |
+
+> フックはコマンド文字列の簡易パターン照合のため、まれに誤検知があり得ます。その場合は確認ダイアログで
+> 判断するか、該当コマンドを人間が実行してください。
+
 ## 提供コマンド一覧
 
 導入後は名前空間付き（`/design-coding:1-requirements` 等）で呼び出します。以下は接頭辞を省略した一覧です。
