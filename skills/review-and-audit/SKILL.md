@@ -1,6 +1,6 @@
 ---
 name: review-and-audit
-description: テストフェーズの後に、変更をレビュー・監査して品質を最終確認するスキル。マージ・リリース前に使う。Use after testing to review and audit changes before merge/release across correctness, readability, architecture, security, performance, and philosophy compliance. 複数の専門ペルソナ（code-reviewer / security-auditor / web-performance-auditor / philosophy-compliance-reviewer）に委譲し、重大度別の指摘を docs/REVIEW.md にまとめる。
+description: テストフェーズの後に、変更をレビュー・監査して品質を最終確認するスキル。マージ・リリース前に使う。Use after testing to review and audit changes before merge/release across correctness, readability, architecture, security, performance, and philosophy compliance. 複数の専門ペルソナ（code-reviewer / security-auditor / web-performance-auditor / philosophy-compliance-reviewer）に委譲し、重大度別の指摘をタスク単位の docs/reviews/REVIEW-<タスクID>.md にまとめる。
 ---
 
 # レビュー・監査（Review & Audit）
@@ -9,7 +9,8 @@ description: テストフェーズの後に、変更をレビュー・監査し�
 
 テストが通った変更を、マージ／リリース前に複数の観点でレビュー・監査する。実装者本人とは別の視点で
 「正しさ・可読性・設計・セキュリティ・性能・思想準拠」を点検し、見逃しを潰す最後のゲート。
-専門ペルソナ（サブエージェント）に並行で委譲し、結果を統合して `docs/REVIEW.md` にまとめる。
+専門ペルソナ（サブエージェント）に並行で委譲し、結果を統合してタスクごとの
+`docs/reviews/REVIEW-<タスクID>.md` にまとめる（履歴を残す）。
 
 本ワークフローでは **1機能=1ブランチ=1PR**。レビュー対象は当該機能ブランチの差分で、判定が
 **マージ可**になったら AI が PR を提出し（push → `gh pr create`）、**マージは必ず人間が行う**
@@ -57,7 +58,12 @@ description: テストフェーズの後に、変更をレビュー・監査し�
 
 各指摘には「ファイル:行 / 何が問題か / なぜ問題か / 推奨対応」を付ける。
 
-### 4. docs/REVIEW.md にまとめ、判定する
+### 4. docs/reviews/REVIEW-<タスクID>.md にまとめ、判定する
+
+レビューはタスクごとに `docs/reviews/REVIEW-<タスクID>.md`（例: `REVIEW-T01.md`）へ保存し、
+履歴として残す（上書きしない）。タスクに紐づかないレビュー（リリース前の全体監査等）は
+`REVIEW-<YYYYMMDD>-<対象>.md` とする。既存の `docs/REVIEW.md` があるプロジェクトでは、
+そのファイルは過去の履歴として残し、以降はタスク単位で作成する。
 
 ```markdown
 # レビュー・監査レポート: <対象>
@@ -123,7 +129,7 @@ PRのマージは**必ず人間が行う**。AIは `git merge` やPRマージを
 - [ ] 各指摘に 重大度・場所・理由・推奨対応 が付いている
 - [ ] 受け入れ条件の充足状況を確認した
 - [ ] Blocker が0、または残課題が明示・合意されている
-- [ ] `docs/REVIEW.md` に保存されている
+- [ ] `docs/reviews/REVIEW-<タスクID>.md` に保存されている（過去タスクのレビューを上書きしていない）
 - [ ] 判定（マージ可 / 要修正）が明記されている
 - [ ] push・PR作成の前にブランチ名・PRタイトル・本文をユーザーに提示して確認を得た
 - [ ] マージ可なら PR を提出した（push → `gh pr create`）。AIは `main` にマージしていない

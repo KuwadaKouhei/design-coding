@@ -145,7 +145,7 @@ cp .env.example .env   # 値を設定
 | [docs/TECH_STACK.md](docs/TECH_STACK.md) | 技術選定 |
 | [docs/DESIGN.md](docs/DESIGN.md) | 設計 |
 | [docs/DATABASE.md](docs/DATABASE.md) | DB設計・ER図 |
-| [docs/REVIEW.md](docs/REVIEW.md) | レビュー・監査結果 |
+| [docs/reviews/](docs/reviews/) | レビュー・監査結果（タスク単位の REVIEW-<ID>.md） |
 | [CLAUDE.md](CLAUDE.md) | Claude Code 向けプロジェクトメモリ |
 
 > 上表のうち**実在するファイルのみ**記載・リンクする。
