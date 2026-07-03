@@ -92,7 +92,8 @@ git push -u origin feature/<ID>
 gh pr create --base main --head feature/<ID> --title "<タスクタイトル>" --body "<本文>"
 ```
 
-PR本文には「タスク概要 / 対応する受け入れ条件 / レビュー結果サマリ（Blocker 0 を含む） / テスト結果」を書く。
+PR本文には「タスク概要 / 対応する受け入れ条件 / レビュー結果サマリ（Blocker 0 を含む） / テスト結果」を書く
+（`.github/PULL_REQUEST_TEMPLATE.md` があればその構成に従う）。
 GitHubリモート/gh CLI が無い場合は、ブランチ名・PRタイトル・本文・実行コマンドを提示して人間に委ねる。
 **要修正のままPRを出さない。**
 
