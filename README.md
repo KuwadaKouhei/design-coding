@@ -90,6 +90,9 @@ docs/GIT_CONVENTIONS.md    … Git運用方針（管理の有無・コミット�
 - **マージは必ず人間** が承認して行います（AIはマージしません）。マージ後に次タスクへ移ります。
 - **例外（docs の直コミット）**: ドキュメント作成フェーズ（STEP1〜3）の `docs/`・ルート `CLAUDE.md` のコミットと、
   マージ後の `docs/TASKS.md` 状態更新は、`main` へ直接コミットしてよい（`GIT_CONVENTIONS.md` に明記します）。
+- **例外（自動運転）**: `/auto-pilot` 実行中のみ、`merge-approver`（マージ承認エージェント）の承認を経て
+  AI が PR をマージします（マーカーファイルがある間だけ同梱フックが許可）。既定のフローでは従来どおり
+  人間がマージします。
 
 ブランチ命名・PR必須・マージ方針は `docs/GIT_CONVENTIONS.md` に明文化されます（Git を使わない選択も可能）。
 
@@ -157,6 +160,7 @@ CLAUDE.md生成で作成・更新した `docs/`（とルートの `CLAUDE.md`）
 ```bash
 status          # 【迷ったらこれ】今どこまで終わって次に何をすべきかを表示
 next            # 次のフェーズを自動判定して提案・起動（順番を覚えなくてOK）
+auto-pilot      # 【自動運転】残タスクを 実装→PR→マージ承認エージェント確認→自動マージ で連続消化（要 gh CLI）
 
 1-requirements  # 要件をヒアリングし docs/REQUIREMENTS.md を作成
 2-design        # ⓪実現可能性 → ①思想+Git運用 → ②技術選定 → ③アーキ設計 → ④DB設計（必要時）→ ⑤ディレクトリ構造 → ⑥タスク分解 を通しで実行
@@ -198,6 +202,7 @@ next            # 次のフェーズを自動判定して提案・起動（順�
 | `security-auditor` | セキュリティ監査（OWASP 等） | レビュー |
 | `web-performance-auditor` | Web性能監査（Core Web Vitals 等） | レビュー |
 | `philosophy-compliance-reviewer` | 思想準拠の点検（本ワークフロー固有） | レビュー |
+| `merge-approver` | マージ承認（`/auto-pilot` の最終ゲート・人間のマージ判断の代役） | 自動運転（`/auto-pilot`） |
 
 ## ディレクトリ構成
 
@@ -224,7 +229,8 @@ next            # 次のフェーズを自動判定して提案・起動（順�
 │   ├── 6-review.md
 │   ├── 7-readme.md
 │   ├── status.md                    # 現在地確認（順序外）
-│   └── next.md                      # 次フェーズへ誘導（順序外）
+│   ├── next.md                      # 次フェーズへ誘導（順序外）
+│   └── auto-pilot.md                # 自動運転（実装→PR→承認エージェント→自動マージ／順序外）
 ├── skills/
 │   ├── requirements-definition/SKILL.md
 │   ├── feasibility-study/SKILL.md
@@ -242,7 +248,8 @@ next            # 次のフェーズを自動判定して提案・起動（順�
 │   ├── testing/SKILL.md
 │   ├── review-and-audit/SKILL.md
 │   ├── readme-generation/SKILL.md
-│   └── workflow-status/SKILL.md     # status・next が共用
+│   ├── workflow-status/SKILL.md     # status・next が共用
+│   └── auto-pilot/SKILL.md          # 自動運転（/auto-pilot）
 └── agents/                          # 実行ペルソナ（サブエージェント）
     ├── requirements-analyst.md
     ├── feasibility-researcher.md
@@ -258,7 +265,8 @@ next            # 次のフェーズを自動判定して提案・起動（順�
     ├── code-reviewer.md
     ├── security-auditor.md
     ├── web-performance-auditor.md
-    └── philosophy-compliance-reviewer.md
+    ├── philosophy-compliance-reviewer.md
+    └── merge-approver.md            # マージ承認（/auto-pilot 用）
 ```
 
 > `docs/REQUIREMENTS.md` / `docs/FEASIBILITY.md` / `docs/philosophy/*.md` / `docs/GIT_CONVENTIONS.md` /
