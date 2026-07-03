@@ -28,7 +28,7 @@ docs/GIT_CONVENTIONS.md    … Git運用方針（管理の有無・コミット�
    要件定義         設計        CLAUDE.md生成    実装          テスト    レビュー監査   README整備
       │              │              │             │            │            │            │
       ▼              ▼              ▼             ▼            ▼            ▼            ▼
- REQUIREMENTS    設計成果物群     CLAUDE.md     コード ─準拠─▶ テスト      REVIEW.md     README.md
+ REQUIREMENTS    設計成果物群     CLAUDE.md     コード ─準拠─▶ テスト      reviews/*.md  README.md
     .md          (下記⓪〜⑥)   （ドキュメント索引）                                  （技術スタック等8要素）
 
   迷ったら　▶ 現在地と次の一手を表示: /status　／　次のフェーズへ自動で進む: /next
@@ -73,7 +73,7 @@ docs/GIT_CONVENTIONS.md    … Git運用方針（管理の有無・コミット�
 | 3 | CLAUDE.md生成 | `/3-claude-md` | claude-md-generation | claude-md-author | `CLAUDE.md`（ルート） |
 | 4 | 実装 | `/4-implement` | implementation | implementer | コード（1機能=1ブランチ、CODING_PHILOSOPHY 準拠） |
 | 5 | テスト | `/5-test` | testing | test-engineer | テスト（TEST_PHILOSOPHY 準拠） |
-| 6 | レビュー・監査 | `/6-review` | review-and-audit | code-reviewer / security-auditor / web-performance-auditor / philosophy-compliance-reviewer | `docs/REVIEW.md` |
+| 6 | レビュー・監査 | `/6-review` | review-and-audit | code-reviewer / security-auditor / web-performance-auditor / philosophy-compliance-reviewer | `docs/reviews/REVIEW-<ID>.md` |
 | 7 | README整備 | `/7-readme` | readme-generation | readme-author | `README.md`（技術スタック等8要素） |
 | — | 現在地確認 | `/status` | workflow-status | （メインループ） | 進捗の一覧表示 |
 | — | 次へ進む | `/next` | workflow-status | （メインループ） | 次フェーズの判定・起動 |
@@ -169,7 +169,7 @@ next            # 次のフェーズを自動判定して提案・起動（順�
 3-claude-md     # 設計完了後・実装前に、各ドキュメント索引と運用ルールを記した CLAUDE.md を生成
 4-implement     # TASKS.md の次タスクを main からブランチを切って実装（1機能=1ブランチ、各規約に準拠）
 5-test          # TEST_PHILOSOPHY.md に準拠してテストを設計・実装
-6-review        # 4ペルソナでレビュー・監査し docs/REVIEW.md を作成 → マージ可ならPR提出（人間がマージ）
+6-review        # 4ペルソナでレビュー・監査し docs/reviews/REVIEW-<ID>.md を作成 → マージ可ならPR提出（人間がマージ）
 7-readme        # 【最終】技術スタック(shields)等8要素を含む README.md を整える
 ```
 
@@ -263,7 +263,7 @@ next            # 次のフェーズを自動判定して提案・起動（順�
 ```
 
 > `docs/REQUIREMENTS.md` / `docs/FEASIBILITY.md` / `docs/philosophy/*.md` / `docs/GIT_CONVENTIONS.md` /
-> `docs/TECH_STACK.md` / `docs/DESIGN.md` / `docs/DATABASE.md` / `docs/DIRECTORY_STRUCTURE.md` / `docs/TASKS.md` / `docs/REVIEW.md`、および設計完了後に
+> `docs/TECH_STACK.md` / `docs/DESIGN.md` / `docs/DATABASE.md` / `docs/DIRECTORY_STRUCTURE.md` / `docs/TASKS.md` / `docs/reviews/REVIEW-<タスクID>.md`、および設計完了後に
 > 生成する **プロジェクトルートの `CLAUDE.md`** は、コマンド実行時に対象プロジェクト側に生成される成果物です
 > （このリポジトリにはスキル・ペルソナ本体のみが含まれます）。
 

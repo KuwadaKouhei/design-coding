@@ -1,5 +1,5 @@
 ---
-description: STEP6 レビュー・監査｜テスト後にコード/セキュリティ/性能/思想準拠を専門ペルソナで点検し、重大度別の指摘を docs/REVIEW.md にまとめる。テスト(STEP5)の後に実行
+description: STEP6 レビュー・監査｜テスト後にコード/セキュリティ/性能/思想準拠を専門ペルソナで点検し、重大度別の指摘をタスク単位の docs/reviews/REVIEW-<ID>.md にまとめる。テスト(STEP5)の後に実行
 ---
 
 > **STEP6 / 全7フェーズ**　前提: 実装・テスト（STEP4・5）　｜　現在地確認: `/status`
@@ -18,7 +18,8 @@ description: STEP6 レビュー・監査｜テスト後にコード/セキュリ
    - `philosophy-compliance-reviewer`（思想準拠 = 本ワークフロー固有の観点）
 3. 指摘を統合し、Blocker / Should / Consider の重大度で分類する
 4. 受け入れ条件の充足状況を確認する
-5. `docs/REVIEW.md` にまとめ、判定（マージ可 / 要修正）を明記する
+5. `docs/reviews/REVIEW-<タスクID>.md` にまとめ、判定（マージ可 / 要修正）を明記する
+   （タスクごとに履歴を残す。過去タスクのレビューを上書きしない）
 6. Blocker が残る場合は該当フェーズ（`/4-implement`・`/5-test`）へ戻して是正し、再レビューする
 7. **マージ可なら PR を提出する**: push・PR作成の前に**ブランチ名・PRタイトル・本文をユーザーに
    提示して確認を得る**（push も外部公開アクションのため）。確認後、ブランチを push → `gh pr create`（PR本文 = タスク概要・対応受け入れ条件・
@@ -30,6 +31,6 @@ description: STEP6 レビュー・監査｜テスト後にコード/セキュリ
    （`GIT_CONVENTIONS.md` の例外規定に従う）
 
 ---
-- 完了の目印: `docs/REVIEW.md`（判定: マージ可 / 要修正）＋ マージ可なら提出済みPR
+- 完了の目印: `docs/reviews/REVIEW-<タスクID>.md`（判定: マージ可 / 要修正）＋ マージ可なら提出済みPR
 - ▶ 次: 人間がマージ → 次タスクは `/4-implement`。全タスク完了なら `/7-readme`。差し戻しは `/4-implement`・`/5-test`
 - 現在地確認: `/status` ／ 次へ自動で進む: `/next`

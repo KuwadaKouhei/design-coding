@@ -34,7 +34,7 @@ allowed-tools: Read, Grep, Glob, Bash
 | 3 | CLAUDE.md生成 | `/3-claude-md` | ルートの `CLAUDE.md` |
 | 4 | 実装 | `/4-implement` | `docs/TASKS.md` の全タスクがマージ済み（タスク状態で判定） |
 | 5 | テスト | `/5-test` | テストファイルの存在（緩い判定） |
-| 6 | レビュー・監査 | `/6-review` | `docs/REVIEW.md` |
+| 6 | レビュー・監査 | `/6-review` | `docs/reviews/REVIEW-<タスクID>.md`（当該タスク分） |
 | 7 | README整備 | `/7-readme` | ルートの `README.md`（技術スタック等8要素を網羅） |
 
 ## Process
@@ -71,7 +71,7 @@ allowed-tools: Read, Grep, Glob, Bash
 ⬜ STEP3 CLAUDE.md生成   CLAUDE.md
 ⬜ STEP4 実装            docs/TASKS.md（例: 2/5 タスクがマージ済み・次は T03）
 ⬜ STEP5 テスト          （要手動確認）
-⬜ STEP6 レビュー・監査   docs/REVIEW.md
+⬜ STEP6 レビュー・監査   docs/reviews/
 ⬜ STEP7 README整備      README.md
 
 ▶ 次にやること: 技術選定 →  /2b-tech-stack
