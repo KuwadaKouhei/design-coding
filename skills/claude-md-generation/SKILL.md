@@ -8,7 +8,7 @@ tools: Read, Grep, Glob, Write, Edit
 
 ## Overview
 
-設計フェーズで積み上げた各ドキュメント（要件・実現可能性・思想・Git運用・技術選定・設計・DB）を、
+設計フェーズで積み上げた各ドキュメント（要件・実現可能性・思想・Git運用・技術選定・設計・DB・ディレクトリ構造・タスク分解）を、
 実装フェーズに入る前に **プロジェクトルートの `CLAUDE.md`** へ集約する。CLAUDE.md は Claude Code が
 セッション開始時に読み込むプロジェクトメモリであり、ここに「どのドキュメントが何を定めているか」と
 「実装・修正の進め方のルール」を書くことで、以降の実装が常にドキュメントに沿うようにする。
@@ -33,6 +33,8 @@ tools: Read, Grep, Glob, Write, Edit
 - `docs/TECH_STACK.md` — 技術選定
 - `docs/DESIGN.md` — アーキ設計
 - `docs/DATABASE.md` — DB設計（あれば）
+- `docs/DIRECTORY_STRUCTURE.md` — ディレクトリ構造（配置規約）
+- `docs/TASKS.md` — タスク分解（実装の駆動表）
 
 ### 2. 各ドキュメントの役割を1行で要約する
 
@@ -69,6 +71,8 @@ tools: Read, Grep, Glob, Write, Edit
 | `docs/TECH_STACK.md` | 採用技術と選定理由 | 技術選択・依存追加のとき |
 | `docs/DESIGN.md` | アーキ・コンポーネント・API/IF | 実装の全体像を確認するとき |
 | `docs/DATABASE.md` | DBスキーマ・ER図（あれば） | データ層・マイグレーションのとき |
+| `docs/DIRECTORY_STRUCTURE.md` | ディレクトリ構造・命名規約・依存方向の配置規約 | ファイルの置き場所・命名を判断するとき |
+| `docs/TASKS.md` | 実装タスク一覧（駆動表・状態管理） | 次に実装するタスクを選ぶ・状態を更新するとき |
 
 > 上表のうち、実在するドキュメントのみ記載する。
 
@@ -84,7 +88,7 @@ tools: Read, Grep, Glob, Write, Edit
 
 - **コードを変更したら、影響する設計ドキュメントも同じ変更で必ず更新する**（コードとドキュメントの整合を保つ）。
   - 例: API を変えたら `DESIGN.md`、スキーマを変えたら `DATABASE.md`、技術を差し替えたら `TECH_STACK.md`、
-    要件が変わったら `REQUIREMENTS.md` を更新する。
+    要件が変わったら `REQUIREMENTS.md` を更新する。ディレクトリ構成を変えたら `DIRECTORY_STRUCTURE.md`、タスクの進行に合わせて `TASKS.md` の状態列も更新する。
 - 仕様・設計の変更は、**先にドキュメントを更新して合意してから**コードに反映する。
 - 思想（philosophy/*）や規約（GIT_CONVENTIONS）から逸脱する必要が出たら、勝手に破らず該当ドキュメントを
   更新する形で合意する。
@@ -102,10 +106,10 @@ tools: Read, Grep, Glob, Write, Edit
 
 フェーズは番号付きコマンドで進める（番号＝実行順）:
 
-`/1-requirements` → `/2-design` → `/3-claude-md` → `/4-implement` → `/5-test` → `/6-review`
+`/1-requirements` → `/2-design` → `/3-claude-md` → `/4-implement` → `/5-test` → `/6-review` → `/7-readme`
 
-- `/2-design` は内部で ⓪実現可能性→①思想+Git→②技術選定→③アーキ→④DB（必要時）を実行。
-  個別に回すなら `/2a-feasibility`・`/2b-tech-stack`・`/2c-db-design`。
+- `/2-design` は内部で ⓪実現可能性→①思想+Git→②技術選定→③アーキ→④DB（必要時）→⑤ディレクトリ構造→⑥タスク分解を実行。
+  個別に回すなら `/2a-feasibility`・`/2b-tech-stack`・`/2c-db-design`・`/2d-directory-structure`・`/2e-tasks`。
 - **今どこまで終わって次に何をするかは `/status`** で確認できる（docs/ の成果物から自動判定）。
 - **順番を覚えていなくても `/next`** が次のフェーズを判定して進めてくれる。
 
