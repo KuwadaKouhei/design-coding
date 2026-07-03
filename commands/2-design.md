@@ -1,5 +1,5 @@
 ---
-description: STEP2 設計（一括）｜実現可能性調査(FEASIBILITY)→思想とGit運用(philosophy/・GIT_CONVENTIONS)→技術選定(TECH_STACK)→アーキ設計(DESIGN)→必要ならDB設計(DATABASE)。要件定義(STEP1)の後に実行
+description: STEP2 設計（一括）｜実現可能性調査(FEASIBILITY)→思想とGit運用(philosophy/・GIT_CONVENTIONS)→技術選定(TECH_STACK)→アーキ設計(DESIGN)→必要ならDB設計(DATABASE)→ディレクトリ構造(DIRECTORY_STRUCTURE)→タスク分解(TASKS)。要件定義(STEP1)の後に実行
 ---
 
 > **STEP2 / 全6フェーズ**　前提: `docs/REQUIREMENTS.md`（STEP1完了）　｜　現在地確認: `/status`
