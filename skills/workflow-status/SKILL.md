@@ -1,7 +1,7 @@
 ---
 name: workflow-status
 description: ワークフローの現在地を判定するスキル。docs/ の成果物の有無から各フェーズの完了状況を自動判定し、完了済み・次にやること・次に実行するコマンドを一覧表示する。Use to report which phases are done and what to do next (/status), or to proceed to the next phase (/next). 手動の状態ファイルを持たず、成果物から常に最新を判定する。
-tools: Read, Grep, Glob, Bash
+allowed-tools: Read, Grep, Glob, Bash
 ---
 
 # ワークフロー現在地（Workflow Status）

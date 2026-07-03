@@ -1,7 +1,7 @@
 ---
 name: claude-md-generation
 description: 設計フェーズ完了後・実装着手前に、プロジェクトルートの CLAUDE.md を生成するスキル。各設計ドキュメントの説明と、「実装はドキュメントに沿う」「修正時はドキュメントも一緒に更新する」運用ルールを記述する。Use after the design phase and before implementation to generate the project-root CLAUDE.md indexing all design docs and the rules to follow/update them.
-tools: Read, Grep, Glob, Write, Edit
+allowed-tools: Read, Grep, Glob, Write, Edit
 ---
 
 # CLAUDE.md 生成（CLAUDE.md Generation）

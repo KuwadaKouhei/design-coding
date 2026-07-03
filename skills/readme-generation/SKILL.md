@@ -1,7 +1,7 @@
 ---
 name: readme-generation
 description: ワークフローの最終ステップ（レビュー後）で、プロジェクトの README.md を整えるスキル。技術スタック(shieldsバッジ)・概要・思想・環境変数とコマンド一覧・ディレクトリ構成・開発環境構築・トラブルシューティング・ドキュメントの説明とリンクを含める。Use as the final step to generate or polish the project README. 設計ドキュメントとコードから内容を集約し、既存READMEは手書き部分を保持してマージする。
-tools: Read, Grep, Glob, Bash, Write, Edit
+allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 
 # README 整備（README Generation）
