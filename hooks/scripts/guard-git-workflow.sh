@@ -12,9 +12,16 @@ input=$(cat)
 cmd=$(printf '%s' "$input" | sed -n 's/.*"command"[[:space:]]*:[[:space:]]*"\(.*\)".*/\1/p' | head -n 1)
 [ -z "$cmd" ] && cmd="$input"
 
-# AI による PR マージは常に拒否（マージは人間が行う）
+# /auto-pilot 実行中はプロジェクト直下にマーカーファイルが置かれる。
+# その間は merge-approver の承認を前提に gh pr merge と main 上の docs 更新コミットを許可する
+# （マーカーは /auto-pilot が開始時に作成し、終了時に必ず削除する）
+autopilot=0
+[ -f ".claude/design-coding-autopilot" ] && autopilot=1
+
+# AI による PR マージは拒否（/auto-pilot 実行中を除き、マージは人間が行う）
 if printf '%s' "$cmd" | grep -Eq 'gh[[:space:]]+pr[[:space:]]+merge'; then
-  echo "ブロック: PR のマージは人間が行います（GIT_CONVENTIONS: AI はマージしない）" >&2
+  [ "$autopilot" -eq 1 ] && exit 0
+  echo "ブロック: PR のマージは人間が行います（GIT_CONVENTIONS: AI はマージしない。/auto-pilot 実行中のみ許可）" >&2
   exit 2
 fi
 
@@ -27,6 +34,7 @@ if [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
   fi
   # main/master への直接コミットは確認（ask）にする
   if printf '%s' "$cmd" | grep -Eq '(^|[^[:alnum:]])git[[:space:]]+commit([[:space:]]|$)'; then
+    [ "$autopilot" -eq 1 ] && exit 0  # 自動運転中は docs 更新コミット（TASKS.md 状態等）を許可
     cat <<JSON
 {"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"$branch への直接コミットです。ドキュメント作成フェーズ（STEP1〜3）や docs/TASKS.md 状態更新などの例外コミット（GIT_CONVENTIONS 参照）の場合のみ承認してください。"}}
 JSON
