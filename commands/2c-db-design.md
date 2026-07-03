@@ -23,5 +23,5 @@ description: STEP2-④ DB設計（設計の単体ステップ・任意）｜永�
 
 ---
 - 完了の目印: `docs/DATABASE.md`（DB不要なら判断と理由の記録）
-- ▶ 次: `/3-claude-md`（CLAUDE.md生成）→ `/4-implement`（実装はデータ層の基準として DATABASE.md を参照）
+- ▶ 次: `/2d-directory-structure`（ディレクトリ構造設計）→ `/2e-tasks`（タスク分解）→ `/3-claude-md`（CLAUDE.md生成）。実装フェーズはデータ層の基準として DATABASE.md を参照する
 - 現在地確認: `/status` ／ 次へ自動で進む: `/next`
