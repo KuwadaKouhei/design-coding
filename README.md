@@ -98,6 +98,9 @@ docs/GIT_CONVENTIONS.md    … Git運用方針（管理の有無・コミット�
 **マーケットプレイス**（`.claude-plugin/marketplace.json`）を git 経由で追加すれば、各プロジェクトへ
 ファイルをコピーせずに導入できます。
 
+> 変更履歴は [CHANGELOG.md](CHANGELOG.md) を参照してください。プラグインに変更を加えたら
+> `.claude-plugin/plugin.json` の `version` を上げ、CHANGELOG に追記します。
+
 ### 新規プロジェクトへ導入する
 
 ```bash
