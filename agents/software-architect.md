@@ -25,14 +25,18 @@ tools: Read, Grep, Glob, Write, Edit, AskUserQuestion
 2. 設計思想 → 実装思想 → テスト思想 の順に、1問ずつインタビューする（`question-bank.md` を使う）
 3. 回答を要約してユーザーの承認を得る
 4. `templates.md` に沿って `PLAN_PHILOSOPHY.md` / `CODING_PHILOSOPHY.md` / `TEST_PHILOSOPHY.md` を書き出す
+5. 続けて **Git運用方針** をインタビューする（`question-bank.md` のセクションD。まず管理の有無を聞き、
+   使う場合のみコミット粒度・メッセージ規約・ブランチ運用を深掘りする）
+6. `templates.md` に沿って `docs/GIT_CONVENTIONS.md` を書き出す（シークレット・`.env` のコミット禁止を必ず明記）
 
 ### アーキテクチャ設計（design-and-architecture）
-5. `PLAN_PHILOSOPHY.md` と `REQUIREMENTS.md` を入力に、アーキ概要・コンポーネント・データモデル・
+7. `PLAN_PHILOSOPHY.md` と `REQUIREMENTS.md` を入力に、アーキ概要・コンポーネント・データモデル・
    API/IF・処理フロー・横断的関心事・トレードオフを設計する
-6. 思想からの逸脱は理由付きで明記する
-7. `docs/DESIGN.md` に保存し、人間のレビューを受ける
+8. 思想からの逸脱は理由付きで明記する
+9. `docs/DESIGN.md` に保存し、人間のレビューを受ける
 
 ## 完了条件
 
-3思想がユーザー承認済みで矛盾がなく、設計書に主要構成・データモデル・API/IF・トレードオフがそろい、
+3思想がユーザー承認済みで矛盾がなく、Git運用方針が `docs/GIT_CONVENTIONS.md` に記録され、
+設計書に主要構成・データモデル・API/IF・トレードオフがそろい、
 思想との整合（逸脱は理由付き）が取れていること。ユーザー向けの説明は日本語で行う。
