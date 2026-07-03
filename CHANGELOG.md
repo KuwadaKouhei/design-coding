@@ -3,6 +3,20 @@
 このプラグインの変更履歴。プラグインに変更を加えたら `.claude-plugin/plugin.json` の
 `version` を上げ、本ファイルに追記する（[Keep a Changelog](https://keepachangelog.com/ja/) 準拠・[SemVer](https://semver.org/lang/ja/)）。
 
+## [1.2.0] - 2026-07-03
+
+### Added
+- プラグイン整合性チェック（`scripts/validate_plugin.py` ＋ GitHub Actions）。相互参照切れ・
+  フェーズ数の表記ゆれ・無効な frontmatter フィールドを CI で機械検証（#31）
+- SessionStart フックでワークフロー現在地（次フェーズ・タスク進捗）をセッション開始時に自動表示（#32）
+- `/auto-pilot` コマンド: 実装→PR→`merge-approver`（独立エージェント）確認→自動マージ の
+  自動運転モード。マーカーファイルがある間だけ同梱フックがマージを許可（#35）
+- `merge-approver` ペルソナ（自動運転時のマージ最終ゲート）（#35）
+- `/3-claude-md` で `.github/PULL_REQUEST_TEMPLATE.md` を生成（#34）
+
+### Changed
+- レビュー結果をタスク単位の `docs/reviews/REVIEW-<タスクID>.md` に変更（履歴を保持）（#33）
+
 ## [1.1.0] - 2026-07-03
 
 ### Fixed
