@@ -88,6 +88,8 @@ docs/GIT_CONVENTIONS.md    … Git運用方針（管理の有無・コミット�
   `main` には直接コミットしません。
 - **レビュー（`/6-review`）** がマージ可になったら、`gh pr create` で `main` への PR を提出します。
 - **マージは必ず人間** が承認して行います（AIはマージしません）。マージ後に次タスクへ移ります。
+- **例外（docs の直コミット）**: ドキュメント作成フェーズ（STEP1〜3）の `docs/`・ルート `CLAUDE.md` のコミットと、
+  マージ後の `docs/TASKS.md` 状態更新は、`main` へ直接コミットしてよい（`GIT_CONVENTIONS.md` に明記します）。
 
 ブランチ命名・PR必須・マージ方針は `docs/GIT_CONVENTIONS.md` に明文化されます（Git を使わない選択も可能）。
 
