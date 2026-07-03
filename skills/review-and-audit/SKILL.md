@@ -92,6 +92,7 @@ GitHubリモート/gh CLI が無い場合は、ブランチ名・PRタイトル�
 
 PRのマージは**必ず人間が行う**。AIは `git merge` やPRマージを実行しない。人間がマージしたら `main` を
 最新化し、`docs/TASKS.md` の当該タスクを「マージ済み」に更新して、次タスクの実装（`/4-implement`）へ戻る。
+この状態更新はドキュメントのみの例外として `main` へ直接コミットしてよい（`GIT_CONVENTIONS.md` の例外規定に従う）。
 
 ## Common Rationalizations
 
