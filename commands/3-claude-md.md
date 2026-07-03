@@ -2,7 +2,7 @@
 description: STEP3 CLAUDE.md生成｜設計完了後・実装着手前にプロジェクトルートの CLAUDE.md を生成。各設計ドキュメントの説明と「実装はドキュメントに沿う」「修正時はドキュメントも一緒に更新する」ルールを記述する。設計(STEP2)の後に実行
 ---
 
-> **STEP3 / 全6フェーズ**　前提: 設計成果物（`docs/DESIGN.md` ほか／STEP2完了）　｜　現在地確認: `/status`
+> **STEP3 / 全7フェーズ**　前提: 設計成果物（`docs/DESIGN.md` ほか／STEP2完了）　｜　現在地確認: `/status`
 
 担当ペルソナは `claude-md-author`（CLAUDE.md 作成担当）。`Agent` ツールでこのサブエージェントに
 委譲するか、その役割を引き受けて `claude-md-generation` スキルを起動する。

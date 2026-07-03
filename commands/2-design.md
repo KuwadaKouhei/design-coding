@@ -2,7 +2,7 @@
 description: STEP2 設計（一括）｜実現可能性調査(FEASIBILITY)→思想とGit運用(philosophy/・GIT_CONVENTIONS)→技術選定(TECH_STACK)→アーキ設計(DESIGN)→必要ならDB設計(DATABASE)。要件定義(STEP1)の後に実行
 ---
 
-> **STEP2 / 全6フェーズ**　前提: `docs/REQUIREMENTS.md`（STEP1完了）　｜　現在地確認: `/status`
+> **STEP2 / 全7フェーズ**　前提: `docs/REQUIREMENTS.md`（STEP1完了）　｜　現在地確認: `/status`
 >
 > このコマンドは設計を**通しで**実行する。各ステップは単体コマンドでも実行可能:
 > ⓪`/2a-feasibility`　②`/2b-tech-stack`　④`/2c-db-design`　⑤`/2d-directory-structure`　⑥`/2e-tasks`
