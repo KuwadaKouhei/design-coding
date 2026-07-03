@@ -1,7 +1,7 @@
 ---
 name: task-breakdown
 description: 設計フェーズの最後に、アーキ設計を機能単位のタスクへ分解し実装順序・依存・ブランチ名を決めて docs/TASKS.md にまとめるスキル。アーキ設計（DESIGN.md）の後、CLAUDE.md生成・実装の前に使う。Use during the design phase to break the design into feature tasks and order them before implementation. 1タスク=1機能=1ブランチ=1PR の粒度で分解し、main を常にグリーンに保てる順序に並べる。実装フェーズはこの一覧を駆動表にする。
-tools: Read, Grep, Glob, Write, Edit, AskUserQuestion
+allowed-tools: Read, Grep, Glob, Write, Edit, AskUserQuestion
 ---
 
 # タスク分解（Task Breakdown）
