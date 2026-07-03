@@ -145,6 +145,7 @@ CLAUDE.md生成で作成・更新した `docs/`（とルートの `CLAUDE.md`）
 | フック | 対象ツール | 動作 |
 |---|---|---|
 | `block-env-access.sh` | Read / Edit / Write | `.env` 系ファイルへのアクセスを拒否（`.env.example` 等のテンプレートは許可） |
+| `session-status.sh` | SessionStart | セッション開始時にワークフローの現在地（次のフェーズ・タスク進捗）を1行表示（docs/ が無いプロジェクトでは沈黙） |
 | `guard-git-workflow.sh` | Bash | `gh pr merge`・main/master 上の `git merge` を拒否（マージは人間が行う）。main/master 上の `git commit` は確認ダイアログを出す（ドキュメント作成フェーズの例外コミットのみ承認して通す） |
 
 > フックはコマンド文字列の簡易パターン照合のため、まれに誤検知があり得ます。その場合は確認ダイアログで
