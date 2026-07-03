@@ -2,7 +2,7 @@
 description: STEP1 要件定義｜機能/非機能要件・ユーザーストーリー・受け入れ条件・スコープを明確化し docs/REQUIREMENTS.md に保存する。最初に実行
 ---
 
-> **STEP1 / 全6フェーズ**　前提: なし（ここから開始）　｜　現在地確認: `/status`
+> **STEP1 / 全7フェーズ**　前提: なし（ここから開始）　｜　現在地確認: `/status`
 
 担当ペルソナは `requirements-analyst`（要件アナリスト）。`Agent` ツールでこのサブエージェントに
 委譲するか、その役割を引き受けたうえで `requirements-definition` スキルを起動する。

@@ -2,7 +2,7 @@
 description: STEP5 テスト｜TEST_PHILOSOPHY.md に準拠してテストを設計・実装し、受け入れ条件を網羅して品質を担保する。実装(STEP4)の後に実行
 ---
 
-> **STEP5 / 全6フェーズ**　前提: 実装（STEP4）＋`docs/philosophy/TEST_PHILOSOPHY.md`　｜　現在地確認: `/status`
+> **STEP5 / 全7フェーズ**　前提: 実装（STEP4）＋`docs/philosophy/TEST_PHILOSOPHY.md`　｜　現在地確認: `/status`
 
 担当ペルソナは `test-engineer`（テストエンジニア）。`Agent` ツールでこのサブエージェントに
 委譲するか、その役割を引き受けて `testing` スキルを起動する。

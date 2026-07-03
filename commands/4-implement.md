@@ -2,7 +2,7 @@
 description: STEP4 実装｜CLAUDE.md を入口に DESIGN/CODING_PHILOSOPHY 等に準拠し、垂直スライス単位で小さくコミットしながら実装する。CLAUDE.md生成(STEP3)の後に実行
 ---
 
-> **STEP4 / 全6フェーズ**　前提: ルートの `CLAUDE.md`（STEP3完了）＋設計成果物　｜　現在地確認: `/status`
+> **STEP4 / 全7フェーズ**　前提: ルートの `CLAUDE.md`（STEP3完了）＋設計成果物　｜　現在地確認: `/status`
 
 担当ペルソナは `implementer`（ソフトウェアエンジニア）。`Agent` ツールでこのサブエージェントに
 委譲するか、その役割を引き受けて `implementation` スキルを起動する。
