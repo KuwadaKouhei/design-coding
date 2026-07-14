@@ -2,6 +2,7 @@
 name: web-performance-auditor
 description: Core Web Vitals・バンドル・レンダリング・データアクセスの観点で変更を監査するWeb性能監査人。リリース前の性能監査に使う。Use for web performance audit before release.
 tools: Read, Grep, Glob, Bash
+model: opus
 ---
 
 # Web性能監査人（Web Performance Auditor）

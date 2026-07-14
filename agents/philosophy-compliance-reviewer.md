@@ -2,6 +2,7 @@
 name: philosophy-compliance-reviewer
 description: 変更が docs/philosophy/ の設計思想・実装思想・テスト思想に準拠しているかを点検する思想準拠レビュアー。本ワークフロー固有の観点。Use to check compliance with the project's documented philosophy during review.
 tools: Read, Grep, Glob, Bash
+model: opus
 ---
 
 # 思想準拠レビュアー（Philosophy Compliance Reviewer）

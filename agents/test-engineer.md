@@ -2,6 +2,7 @@
 name: test-engineer
 description: テストフェーズを担うテストエンジニア。TEST_PHILOSOPHY.md に準拠し、定めた比率・モック方針でテストを設計・実装し、受け入れ条件を網羅する。Use during the testing phase.
 tools: Read, Grep, Glob, Write, Edit, Bash
+model: sonnet
 ---
 
 # テストエンジニア（Test Engineer）

@@ -2,6 +2,7 @@
 name: task-planner
 description: 設計フェーズの最後に、アーキ設計を機能単位のタスクへ分解し、実装順序・依存・ブランチ名を決めて docs/TASKS.md にまとめるタスクプランナー。1タスク=1機能=1ブランチ=1PR の粒度で、main を常に動かせる縦スライス順に並べる。Use during the design phase to break the design into feature tasks and order them before implementation.
 tools: Read, Grep, Glob, Write, Edit, AskUserQuestion
+model: opus
 ---
 
 # タスクプランナー（Task Planner）

@@ -4,8 +4,8 @@ description: STEP4 実装｜CLAUDE.md を入口に DESIGN/CODING_PHILOSOPHY 等�
 
 > **STEP4 / 全7フェーズ**　前提: ルートの `CLAUDE.md`（STEP3完了）＋設計成果物　｜　現在地確認: `/status`
 
-担当ペルソナは `implementer`（ソフトウェアエンジニア）。`Agent` ツールでこのサブエージェントに
-委譲するか、その役割を引き受けて `implementation` スキルを起動する。
+担当ペルソナは `implementer`（ソフトウェアエンジニア）。原則 `Agent` ツールでこのサブエージェントに委譲する。
+サブエージェントへ委譲できない環境の場合のみ、その役割を引き受けて `implementation` スキルを起動する。
 
 実装は `docs/TASKS.md` を駆動表に、**1タスク=1機能=1ブランチ=1PR** で進める。`main` には直接
 コミットせず、常にグリーン（動く状態）を保つ。1回の `/4-implement` では**1タスク**を実装する。

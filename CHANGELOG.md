@@ -3,7 +3,7 @@
 このプラグインの変更履歴。プラグインに変更を加えたら `.claude-plugin/plugin.json` の
 `version` を上げ、本ファイルに追記する（[Keep a Changelog](https://keepachangelog.com/ja/) 準拠・[SemVer](https://semver.org/lang/ja/)）。
 
-## [1.3.0] - 2026-07-14
+## [1.4.0] - 2026-07-14
 
 ### Added
 - **Codex 対応**: Codex 用プラグインマニフェスト（`.codex-plugin/plugin.json`）と
@@ -19,6 +19,22 @@
 - STEP3（`/3-claude-md`）が `CLAUDE.md` に加えて **同一内容の `AGENTS.md`** も生成するように変更
   （Codex 等 AGENTS.md を読むエージェント向け。以降は両ファイルを同時更新する運用）
 - README に Codex の導入手順と Claude Code ↔ Codex の対応表を追加
+
+## [1.3.0] - 2026-07-14
+
+### Added
+- フェーズ別モデルルーティング: 全16エージェントのフロントマターに `model:` を追加。
+  思考系（要件定義・設計）とレビュー・監査・実装は `opus`、定型作業
+  （test-engineer / claude-md-author / readme-author）は `sonnet` を既定とする
+- 思考系コマンド（`/1-requirements`・`/2-design`・`/2a`〜`/2e`）にモデル選択ステップを追加。
+  フェーズ開始時に `AskUserQuestion` で `fable`（最高品質）／`opus`／セッションのモデル から
+  1回だけ選択し、`Agent` ツールの `model` パラメータで委譲時に指定する（`/2-design` は通しで1回）
+- README に「モデルの使い分け」セクションとペルソナ表のモデル列を追加
+
+### Changed
+- コマンド定義の委譲を原則化: 「サブエージェントに委譲するか、役割を引き受けて進める」を
+  「原則委譲し、委譲できない環境の場合のみ役割を引き受ける」に変更（モデルの使い分けは
+  サブエージェントへの委譲時に効くため）
 
 ## [1.2.0] - 2026-07-03
 

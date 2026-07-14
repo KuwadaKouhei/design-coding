@@ -2,6 +2,7 @@
 name: readme-author
 description: ワークフローの最終ステップで、プロジェクトの README.md を整える担当。技術スタック(shields)・概要・思想・環境変数とコマンド・ディレクトリ構成・構築方法・トラブルシューティング・ドキュメントの説明とリンクを、設計ドキュメントとコードの実体から書く。Use as the final step to generate/polish the project README.
 tools: Read, Grep, Glob, Bash, Write, Edit
+model: sonnet
 ---
 
 # README 整備担当（README Author）

@@ -228,27 +228,47 @@ auto-pilot      # 【自動運転】残タスクを 実装→PR→マージ承�
 
 ## 実行ペルソナ（サブエージェント）
 
-各フェーズには担当ペルソナを `agents/` に定義しています。コマンドはこのペルソナに `Agent` ツールで
-委譲するか、その役割を引き受けて進めます。レビューフェーズは4つの監査ペルソナを並行起動します。
+各フェーズには担当ペルソナを `agents/` に定義しています。コマンドは原則このペルソナに `Agent` ツールで
+委譲し、委譲できない環境の場合のみ役割を引き受けて進めます。レビューフェーズは4つの監査ペルソナを並行起動します。
 
-| ペルソナ | 役割 | 使うフェーズ |
-|---|---|---|
-| `requirements-analyst` | 要件アナリスト | 要件定義 |
-| `feasibility-researcher` | 技術調査担当（Web検索で裏取り） | 設計⓪ 実現可能性調査 |
-| `tech-selector` | 技術選定担当 / テックリード（Web検索で裏取り） | 設計② 技術選定 |
-| `software-architect` | 思想ヒアリング＋アーキ設計 | 設計①③ |
-| `database-designer` | DB設計担当（スキーマ＋Mermaid ER図） | 設計④ DB設計（必要時） |
-| `structure-designer` | ディレクトリ構造設計担当（可読性・拡張性最優先） | 設計⑤ ディレクトリ構造設計 |
-| `task-planner` | タスクプランナー（機能単位に分解・順序付け） | 設計⑥ タスク分解 |
-| `claude-md-author` | CLAUDE.md 作成担当（ドキュメント索引＋運用ルール） | 設計後・実装前 |
-| `readme-author` | README 整備担当（技術スタック・思想・構築手順等） | README整備（最終） |
-| `implementer` | ソフトウェアエンジニア | 実装 |
-| `test-engineer` | テストエンジニア | テスト |
-| `code-reviewer` | 5観点の総合コードレビュー | レビュー |
-| `security-auditor` | セキュリティ監査（OWASP 等） | レビュー |
-| `web-performance-auditor` | Web性能監査（Core Web Vitals 等） | レビュー |
-| `philosophy-compliance-reviewer` | 思想準拠の点検（本ワークフロー固有） | レビュー |
-| `merge-approver` | マージ承認（`/auto-pilot` の最終ゲート・人間のマージ判断の代役） | 自動運転（`/auto-pilot`） |
+| ペルソナ | 役割 | 使うフェーズ | モデル |
+|---|---|---|---|
+| `requirements-analyst` | 要件アナリスト | 要件定義 | `opus` ※1 |
+| `feasibility-researcher` | 技術調査担当（Web検索で裏取り） | 設計⓪ 実現可能性調査 | `opus` ※1 |
+| `tech-selector` | 技術選定担当 / テックリード（Web検索で裏取り） | 設計② 技術選定 | `opus` ※1 |
+| `software-architect` | 思想ヒアリング＋アーキ設計 | 設計①③ | `opus` ※1 |
+| `database-designer` | DB設計担当（スキーマ＋Mermaid ER図） | 設計④ DB設計（必要時） | `opus` ※1 |
+| `structure-designer` | ディレクトリ構造設計担当（可読性・拡張性最優先） | 設計⑤ ディレクトリ構造設計 | `opus` ※1 |
+| `task-planner` | タスクプランナー（機能単位に分解・順序付け） | 設計⑥ タスク分解 | `opus` ※1 |
+| `claude-md-author` | CLAUDE.md 作成担当（ドキュメント索引＋運用ルール） | 設計後・実装前 | `sonnet` |
+| `readme-author` | README 整備担当（技術スタック・思想・構築手順等） | README整備（最終） | `sonnet` |
+| `implementer` | ソフトウェアエンジニア | 実装 | `opus` |
+| `test-engineer` | テストエンジニア | テスト | `sonnet` |
+| `code-reviewer` | 5観点の総合コードレビュー | レビュー | `opus` |
+| `security-auditor` | セキュリティ監査（OWASP 等） | レビュー | `opus` |
+| `web-performance-auditor` | Web性能監査（Core Web Vitals 等） | レビュー | `opus` |
+| `philosophy-compliance-reviewer` | 思想準拠の点検（本ワークフロー固有） | レビュー | `opus` |
+| `merge-approver` | マージ承認（`/auto-pilot` の最終ゲート・人間のマージ判断の代役） | 自動運転（`/auto-pilot`） | `opus` |
+
+※1: 思考系フェーズは開始時に `fable`（最高品質）／`opus`／セッションのモデル から実行時に選択できます（下記「モデルの使い分け」参照）。
+
+## モデルの使い分け
+
+各サブエージェントの既定モデルはフロントマターの `model:` で指定しています。フェーズの性質に応じて
+モデルを使い分けることで、品質とコストのバランスを取ります。
+
+- **思考系（要件定義・設計⓪〜⑥）**: 既定 `opus`。各フェーズの開始時に `AskUserQuestion` で
+  `fable`（最高品質）／`opus`／セッションのモデル から1回だけ選択でき、選択結果は `Agent` ツールの
+  `model` パラメータで委譲時に指定されます（`/2-design` の通し実行では冒頭の1回を全サブステップに適用）
+- **実装（implementer）**: `opus`。設計ドキュメントに忠実な実装を安定した品質で行います
+- **定型作業（test-engineer / claude-md-author / readme-author）**: `sonnet`。テスト実装や
+  ドキュメント生成はコスト効率を優先します
+- **レビュー・監査・マージ承認**: `opus`。判断業務のため上位モデルを使います
+
+> **注意**: `fable`（Claude Fable 5）は利用できるアカウントが限られます。アクセスできないアカウントで
+> `fable` を選択すると委譲がエラーになるため、その場合は `opus` を選択してください。また、モデルの
+> 使い分けはサブエージェントへの委譲時に効くため、コマンドが役割を自分で引き受けて実行した場合は
+> セッションのモデルがそのまま使われます（コマンド定義は委譲を原則としています）。
 
 ## ディレクトリ構成
 
