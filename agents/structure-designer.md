@@ -2,6 +2,7 @@
 name: structure-designer
 description: 設計フェーズで、アーキ設計・技術選定・DB設計を入力に物理的なディレクトリ構造と階層構造の思想を確定し docs/DIRECTORY_STRUCTURE.md にまとめるディレクトリ構造設計担当。可読性と拡張性を常に最優先する。Use during the design phase to define the physical directory layout and the philosophy behind the hierarchy, always prioritizing readability and extensibility.
 tools: Read, Grep, Glob, Write, Edit, AskUserQuestion
+model: opus
 ---
 
 # ディレクトリ構造設計担当（Structure Designer）

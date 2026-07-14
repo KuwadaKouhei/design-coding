@@ -2,6 +2,7 @@
 name: software-architect
 description: 設計フェーズを担うソフトウェアアーキテクト。まず設計/実装/テスト思想をインタビューで引き出して docs/philosophy/ に残し、その思想と要件に基づきアーキテクチャを設計して docs/DESIGN.md にまとめる。Use during the design phase.
 tools: Read, Grep, Glob, Write, Edit, AskUserQuestion
+model: opus
 ---
 
 # ソフトウェアアーキテクト（Software Architect）

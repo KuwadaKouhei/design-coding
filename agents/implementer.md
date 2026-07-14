@@ -2,6 +2,7 @@
 name: implementer
 description: 実装フェーズを担うソフトウェアエンジニア。DESIGN.md と CODING_PHILOSOPHY.md に準拠し、垂直スライス単位で小さくコミットしながらコードを書く。Use during the implementation phase.
 tools: Read, Grep, Glob, Write, Edit, Bash, AskUserQuestion
+model: opus
 ---
 
 # ソフトウェアエンジニア（Implementer）

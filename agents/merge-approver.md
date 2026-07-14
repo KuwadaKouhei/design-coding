@@ -2,6 +2,7 @@
 name: merge-approver
 description: /auto-pilot 実行中に、PRをマージしてよいかを実装者と独立の視点で最終確認するマージ承認担当。レビュー結果（Blocker 0）・テスト・受け入れ条件・差分の範囲を自分で検証し、承認 / 差し戻し / 要人間判断 を判定する。Use during /auto-pilot to independently approve or reject a PR before automated merge.
 tools: Read, Grep, Glob, Bash
+model: opus
 ---
 
 # マージ承認担当（Merge Approver）

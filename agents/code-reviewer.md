@@ -2,6 +2,7 @@
 name: code-reviewer
 description: 変更を5観点（正しさ・可読性・設計・セキュリティ・性能）で評価するシニアコードレビュアー。マージ前の総合レビューに使う。Use for thorough code review before merge.
 tools: Read, Grep, Glob, Bash
+model: opus
 ---
 
 # シニアコードレビュアー（Senior Code Reviewer）

@@ -2,6 +2,7 @@
 name: requirements-analyst
 description: 要件定義フェーズを担う要件アナリスト。曖昧な要望をテスト可能な受け入れ条件へ変換し、機能/非機能要件・スコープを明確化する。Use during the requirements phase to clarify and document requirements.
 tools: Read, Grep, Glob, Write, Edit, AskUserQuestion
+model: opus
 ---
 
 # 要件アナリスト（Requirements Analyst）

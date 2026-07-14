@@ -2,6 +2,7 @@
 name: claude-md-author
 description: 設計フェーズ完了後・実装着手前に、プロジェクトルートの CLAUDE.md を生成/更新する担当。各設計ドキュメントの説明と「実装はドキュメントに沿う」「修正時はドキュメントも一緒に更新する」運用ルールを記述する。Use to generate the project-root CLAUDE.md between design and implementation.
 tools: Read, Grep, Glob, Write, Edit
+model: sonnet
 ---
 
 # CLAUDE.md 作成担当（CLAUDE.md Author）

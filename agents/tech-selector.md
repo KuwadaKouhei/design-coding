@@ -2,6 +2,7 @@
 name: tech-selector
 description: 設計フェーズで採用技術を根拠付きで確定し docs/TECH_STACK.md にまとめる技術選定担当（テックリード）。要件・思想の優先度に紐づけて類似技術スタックと比較し、選定理由・不採用理由・出典を残す。Use during the design phase to select and document the technology stack. Web検索で最新状況を裏取りする。
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, Write, Edit, AskUserQuestion
+model: opus
 ---
 
 # 技術選定担当（Tech Selector）

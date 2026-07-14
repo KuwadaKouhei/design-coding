@@ -4,8 +4,8 @@ description: STEP7 README整備（最終）｜プロジェクトの README.md �
 
 > **STEP7 / 全7フェーズ（最終）**　前提: 実装・テスト・レビュー完了＋`docs/` 一式　｜　現在地確認: `/status`
 
-担当ペルソナは `readme-author`（README 整備担当）。`Agent` ツールでこのサブエージェントに
-委譲するか、その役割を引き受けて `readme-generation` スキルを起動する。
+担当ペルソナは `readme-author`（README 整備担当）。原則 `Agent` ツールでこのサブエージェントに委譲する。
+サブエージェントへ委譲できない環境の場合のみ、その役割を引き受けて `readme-generation` スキルを起動する。
 
 次の手順で進める:
 

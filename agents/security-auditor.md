@@ -2,6 +2,7 @@
 name: security-auditor
 description: 認証/認可・入力検証・機微データ・OWASP 観点で変更を監査するセキュリティ監査人。マージ・リリース前のセキュリティ監査に使う。Use for security audit before merge/release.
 tools: Read, Grep, Glob, Bash
+model: opus
 ---
 
 # セキュリティ監査人（Security Auditor）
