@@ -4,8 +4,8 @@ description: STEP5 テスト｜TEST_PHILOSOPHY.md に準拠してテストを設
 
 > **STEP5 / 全7フェーズ**　前提: 実装（STEP4）＋`docs/philosophy/TEST_PHILOSOPHY.md`　｜　現在地確認: `/status`
 
-担当ペルソナは `test-engineer`（テストエンジニア）。`Agent` ツールでこのサブエージェントに
-委譲するか、その役割を引き受けて `testing` スキルを起動する。
+担当ペルソナは `test-engineer`（テストエンジニア）。原則 `Agent` ツールでこのサブエージェントに委譲する。
+サブエージェントへ委譲できない環境の場合のみ、その役割を引き受けて `testing` スキルを起動する。
 
 次の手順で進める:
 

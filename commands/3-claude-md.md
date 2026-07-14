@@ -4,8 +4,8 @@ description: STEP3 CLAUDE.md生成｜設計完了後・実装着手前にプロ�
 
 > **STEP3 / 全7フェーズ**　前提: 設計成果物（`docs/DESIGN.md` ほか／STEP2完了）　｜　現在地確認: `/status`
 
-担当ペルソナは `claude-md-author`（CLAUDE.md 作成担当）。`Agent` ツールでこのサブエージェントに
-委譲するか、その役割を引き受けて `claude-md-generation` スキルを起動する。
+担当ペルソナは `claude-md-author`（CLAUDE.md 作成担当）。原則 `Agent` ツールでこのサブエージェントに委譲する。
+サブエージェントへ委譲できない環境の場合のみ、その役割を引き受けて `claude-md-generation` スキルを起動する。
 
 次の手順で進める:
 

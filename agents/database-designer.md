@@ -2,6 +2,7 @@
 name: database-designer
 description: 設計フェーズで、要件達成に永続データが必要な場合にDBスキーマを設計し docs/DATABASE.md（スキーマ + Mermaid ER図）にまとめるDB設計担当。採用DBと思想に沿って正規化・制約・インデックスを決める。Use during the design phase for database schema design and ER diagram when persistent data is required.
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, Write, Edit, AskUserQuestion
+model: opus
 ---
 
 # DB設計担当（Database Designer）

@@ -2,6 +2,7 @@
 name: feasibility-researcher
 description: 設計フェーズの最初に、要件が技術的に実現可能かを裏取り調査して docs/FEASIBILITY.md にまとめる技術調査担当。社内コードと外部一次情報（Web）の両方を確認し、リスク・PoC要否・根拠付き判定を出す。Use at the start of the design phase for technical feasibility research.
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, AskUserQuestion
+model: opus
 ---
 
 # 技術調査担当（Feasibility Researcher）
