@@ -4,6 +4,9 @@ Web開発の **「要件定義 → 設計 → 実装 → テスト → レビュ
 スラッシュコマンド・スキル・専門ペルソナ（サブエージェント）として体系化したものです。対象は Web エンジニア。
 [agent-skills](https://github.com/addyosmani/agent-skills) を参考にしています。
 
+**Claude Code と Codex の両方に対応**しています（スキル・フックは共通、マニフェストを両形式で同梱）。
+Codex での導入・使い方は [Codex対応](#codex対応) を参照してください。
+
 ## 特徴: 設計フェーズで「思想」を明確化する
 
 参考プロジェクトとの最大の違いは、**設計フェーズで「設計思想・実装思想・テスト思想」を
@@ -70,7 +73,7 @@ docs/GIT_CONVENTIONS.md    … Git運用方針（管理の有無・コミット�
 | 2-④ | └ DB設計（任意） | `/2c-db-design` | database-design | database-designer | `docs/DATABASE.md`（ER図含む） |
 | 2-⑤ | └ ディレクトリ構造 | `/2d-directory-structure` | directory-structure | structure-designer | `docs/DIRECTORY_STRUCTURE.md`（可読性・拡張性最優先） |
 | 2-⑥ | └ タスク分解 | `/2e-tasks` | task-breakdown | task-planner | `docs/TASKS.md`（実装の駆動表） |
-| 3 | CLAUDE.md生成 | `/3-claude-md` | claude-md-generation | claude-md-author | `CLAUDE.md`（ルート） |
+| 3 | CLAUDE.md生成 | `/3-claude-md` | claude-md-generation | claude-md-author | `CLAUDE.md`・`AGENTS.md`（ルート・同一内容） |
 | 4 | 実装 | `/4-implement` | implementation | implementer | コード（1機能=1ブランチ、CODING_PHILOSOPHY 準拠） |
 | 5 | テスト | `/5-test` | testing | test-engineer | テスト（TEST_PHILOSOPHY 準拠） |
 | 6 | レビュー・監査 | `/6-review` | review-and-audit | code-reviewer / security-auditor / web-performance-auditor / philosophy-compliance-reviewer | `docs/reviews/REVIEW-<ID>.md` |
@@ -104,15 +107,17 @@ CLAUDE.md生成で作成・更新した `docs/`（とルートの `CLAUDE.md`）
 
 ## 導入方法
 
-このワークフローは Claude Code の**プラグイン**として配布します（`.claude-plugin/plugin.json`）。
+このワークフローは Claude Code / Codex の**プラグイン**として配布します（Claude Code は
+`.claude-plugin/plugin.json`、Codex は `.codex-plugin/plugin.json` を参照。実体のスキル・フックは共通）。
 `commands/`・`skills/`・`agents/` を**リポジトリ直下**に置く公式準拠（カノニカル）構成で、同梱の
-**マーケットプレイス**（`.claude-plugin/marketplace.json`）を git 経由で追加すれば、各プロジェクトへ
+**マーケットプレイス**（Claude Code: `.claude-plugin/marketplace.json` / Codex:
+`.agents/plugins/marketplace.json`）を git 経由で追加すれば、各プロジェクトへ
 ファイルをコピーせずに導入できます。
 
 > 変更履歴は [CHANGELOG.md](CHANGELOG.md) を参照してください。プラグインに変更を加えたら
 > `.claude-plugin/plugin.json` の `version` を上げ、CHANGELOG に追記します。
 
-### 新規プロジェクトへ導入する
+### 新規プロジェクトへ導入する（Claude Code）
 
 ```bash
 # 1) マーケットプレイスを追加（GitHub の owner/repo 形式で。相対パスは git 経由でのみ有効）
@@ -132,6 +137,26 @@ CLAUDE.md生成で作成・更新した `docs/`（とルートの `CLAUDE.md`）
 > 短くしたい場合は `.claude-plugin/plugin.json` の `name` を短い値（例: `dc`）に変えると `/dc:1-requirements`
 > になります。
 
+### 新規プロジェクトへ導入する（Codex）
+
+Codex 内のスラッシュコマンド（または `codex plugin marketplace add` CLI）で導入します。
+
+```bash
+# 1) マーケットプレイスを追加（GitHub の owner/repo 形式）
+/plugin marketplace add KuwadaKouhei/design-coding
+
+# 2) プラグインをインストール（plugin名@marketplace名）
+/plugin install design-coding@kuwada-plugins
+
+# 以降の更新
+/plugin marketplace upgrade
+```
+
+Codex にはスラッシュコマンド相当の機構が無いため、フェーズの起動は**スキル**で行います。
+入口は `$design-coding-workflow`（ワークフロー入口スキル）で、「STEP1から始めたい」「次のフェーズへ」
+などの依頼を該当フェーズのスキルへ振り分けます。各フェーズのスキル（`$requirements-definition` 等）を
+`$スキル名` で直接呼び出す・タスク内容から暗黙起動させることもできます。詳細は次節の対応表を参照してください。
+
 ### このリポジトリ自体を開発・お試しする
 
 クローンしたこのリポジトリを**ローカルのマーケットプレイス**として追加すれば、編集中の内容をそのまま試せます。
@@ -140,6 +165,26 @@ CLAUDE.md生成で作成・更新した `docs/`（とルートの `CLAUDE.md`）
 /plugin marketplace add /path/to/design-coding   # クローン先の絶対パス
 /plugin install design-coding@kuwada-plugins
 ```
+
+## Codex対応
+
+Codex は Claude Code と同じ [Agent Skills 標準](https://developers.openai.com/codex/skills)（`SKILL.md`）と
+Claude 互換のフックスキーマを採用しているため、**スキルとフックはそのまま共通**で動きます。
+機構が異なる部分は次のように対応させています。
+
+| 構成要素 | Claude Code | Codex |
+|---|---|---|
+| マニフェスト | `.claude-plugin/plugin.json` | `.codex-plugin/plugin.json`（バージョンは常に同期） |
+| マーケットプレイス | `.claude-plugin/marketplace.json` | `.agents/plugins/marketplace.json` |
+| スキル（`skills/`） | そのまま利用 | そのまま利用（`$スキル名` で明示呼び出し／暗黙起動） |
+| コマンド（`commands/`） | `/design-coding:1-requirements` 等 | コマンド機構なし → 入口スキル `design-coding-workflow` が番号付きフェーズへ振り分け |
+| ペルソナ（`agents/`） | `Agent` ツールでサブエージェント起動 | 名前付きサブエージェント機構なし → スキルが `agents/*.md` を読み、その役割を引き受ける |
+| フック（`hooks/hooks.json`） | PreToolUse / SessionStart で強制 | 同一ファイルを参照（Claude 互換スキーマ・`CLAUDE_PLUGIN_ROOT` 互換） |
+| プロジェクトメモリ | `CLAUDE.md` | `AGENTS.md`（STEP3 が**同一内容で両方**を生成・以降も同時更新） |
+
+> 制限事項: フックの動作検証は Claude Code 上で行っています。Codex ではツール名・イベントの互換レイヤを
+> 経由するため、環境によっては一部フック（例: SessionStart の現在地表示）が発火しないことがあります。
+> また `/auto-pilot` は `gh` CLI とフックの組み合わせを前提とするため、Codex での利用は想定していません。
 
 ## 同梱フック（ガードレール）
 
@@ -233,9 +278,14 @@ auto-pilot      # 【自動運転】残タスクを 実装→PR→マージ承�
 .
 ├── README.md
 ├── .gitignore
-├── .claude-plugin/                  # プラグイン配布用メタデータ
+├── .claude-plugin/                  # プラグイン配布用メタデータ（Claude Code）
 │   ├── plugin.json                  # プラグイン定義（name=design-coding。コンポーネントは root を自動走査）
 │   └── marketplace.json             # マーケットプレイス（/plugin marketplace add で参照）
+├── .codex-plugin/                   # プラグイン配布用メタデータ（Codex）
+│   └── plugin.json                  # プラグイン定義（skills/・hooks/ を明示参照。version は Claude 側と同期）
+├── .agents/
+│   └── plugins/
+│       └── marketplace.json         # Codex 用マーケットプレイス（/plugin marketplace add で参照）
 ├── commands/                        # 番号＝実行順（プラグイン導入時は /design-coding:<名前>）
 │   ├── 1-requirements.md
 │   ├── 2-design.md
@@ -270,6 +320,7 @@ auto-pilot      # 【自動運転】残タスクを 実装→PR→マージ承�
 │   ├── review-and-audit/SKILL.md
 │   ├── readme-generation/SKILL.md
 │   ├── workflow-status/SKILL.md     # status・next が共用
+│   ├── design-coding-workflow/SKILL.md # ワークフロー入口（Codex などコマンド非対応環境向け）
 │   └── auto-pilot/SKILL.md          # 自動運転（/auto-pilot）
 └── agents/                          # 実行ペルソナ（サブエージェント）
     ├── requirements-analyst.md
@@ -292,7 +343,7 @@ auto-pilot      # 【自動運転】残タスクを 実装→PR→マージ承�
 
 > `docs/REQUIREMENTS.md` / `docs/FEASIBILITY.md` / `docs/philosophy/*.md` / `docs/GIT_CONVENTIONS.md` /
 > `docs/TECH_STACK.md` / `docs/DESIGN.md` / `docs/DATABASE.md` / `docs/DIRECTORY_STRUCTURE.md` / `docs/TASKS.md` / `docs/reviews/REVIEW-<タスクID>.md`、および設計完了後に
-> 生成する **プロジェクトルートの `CLAUDE.md`** は、コマンド実行時に対象プロジェクト側に生成される成果物です
+> 生成する **プロジェクトルートの `CLAUDE.md`・`AGENTS.md`（同一内容）** は、コマンド実行時に対象プロジェクト側に生成される成果物です
 > （このリポジトリにはスキル・ペルソナ本体のみが含まれます）。
 
 ## 設計思想（このツール自体の方針）

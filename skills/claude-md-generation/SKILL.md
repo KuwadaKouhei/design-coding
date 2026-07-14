@@ -1,6 +1,6 @@
 ---
 name: claude-md-generation
-description: 設計フェーズ完了後・実装着手前に、プロジェクトルートの CLAUDE.md を生成するスキル。各設計ドキュメントの説明と、「実装はドキュメントに沿う」「修正時はドキュメントも一緒に更新する」運用ルールを記述する。Use after the design phase and before implementation to generate the project-root CLAUDE.md indexing all design docs and the rules to follow/update them.
+description: 設計フェーズ完了後・実装着手前に、プロジェクトルートの CLAUDE.md と AGENTS.md（同一内容・Codex 等の AGENTS.md を読むエージェント向け）を生成するスキル。各設計ドキュメントの説明と、「実装はドキュメントに沿う」「修正時はドキュメントも一緒に更新する」運用ルールを記述する。Use after the design phase and before implementation to generate the project-root CLAUDE.md and AGENTS.md indexing all design docs and the rules to follow/update them.
 allowed-tools: Read, Grep, Glob, Write, Edit
 ---
 
@@ -12,11 +12,13 @@ allowed-tools: Read, Grep, Glob, Write, Edit
 実装フェーズに入る前に **プロジェクトルートの `CLAUDE.md`** へ集約する。CLAUDE.md は Claude Code が
 セッション開始時に読み込むプロジェクトメモリであり、ここに「どのドキュメントが何を定めているか」と
 「実装・修正の進め方のルール」を書くことで、以降の実装が常にドキュメントに沿うようにする。
+あわせて **同一内容の `AGENTS.md`** も生成する。AGENTS.md は Codex をはじめ AGENTS.md 規約に対応した
+コーディングエージェントが読み込むファイルで、どのエージェントで作業しても同じ基準が適用されるようにする。
 
 ## When to Use
 
 - 設計フェーズ（`/2-design`）が完了し、実装（`/4-implement`）に入る前
-- 設計ドキュメントが追加・更新され、CLAUDE.md の記述が古くなったとき
+- 設計ドキュメントが追加・更新され、CLAUDE.md / AGENTS.md の記述が古くなったとき
 
 **前提**: 設計成果物（少なくとも `docs/REQUIREMENTS.md` と `docs/DESIGN.md`）が存在すること。
 
@@ -53,10 +55,11 @@ allowed-tools: Read, Grep, Glob, Write, Edit
 ### 4. CLAUDE.md テンプレート
 
 ````markdown
-# <プロジェクト名> — Claude Code プロジェクトメモリ
+# <プロジェクト名> — プロジェクトメモリ（CLAUDE.md / AGENTS.md 共通）
 
-このファイルは Claude Code がセッション開始時に読み込むプロジェクトの基準です。
-作業の前に関連ドキュメントを必ず参照し、本ファイルのルールに従ってください。
+このファイルはコーディングエージェント（Claude Code / Codex 等）がセッション開始時に読み込む
+プロジェクトの基準です。作業の前に関連ドキュメントを必ず参照し、本ファイルのルールに従ってください。
+CLAUDE.md と AGENTS.md は同一内容で運用します（片方を変更したら必ずもう片方も同じ内容に更新する）。
 
 ## ドキュメント体系
 
@@ -119,7 +122,16 @@ allowed-tools: Read, Grep, Glob, Write, Edit
 - エラーを握りつぶさない。変更したら最後に変更箇所を説明する。
 ````
 
-### 5. PRテンプレートを生成する（GitHub でPR運用する場合）
+### 5. AGENTS.md を同一内容で生成する
+
+`CLAUDE.md` の確定後、**同じ内容を `AGENTS.md` にも書き込む**（プロジェクトルート）。AGENTS.md は
+Codex 等が読み込むため、これが無いと Claude Code 以外のエージェントは基準を持たずに作業してしまう。
+
+- 既存の `AGENTS.md` がある場合は CLAUDE.md と同様に手書き部分を保持してマージする。
+- 以降の運用は **CLAUDE.md を正**とし、CLAUDE.md を更新したら AGENTS.md も同じ変更で更新する
+  （このルール自体をテンプレート冒頭に記載済み）。
+
+### 6. PRテンプレートを生成する（GitHub でPR運用する場合）
 
 `docs/GIT_CONVENTIONS.md` で PR 運用を採用している場合、`.github/PULL_REQUEST_TEMPLATE.md` が
 無ければ生成する（**既存があれば上書きしない**）。`/6-review` が PR 本文に書く項目と同じ構成にし、
@@ -139,9 +151,9 @@ allowed-tools: Read, Grep, Glob, Write, Edit
 <!-- 実行したテストと結果 -->
 ```
 
-### 6. 人間のレビューを受ける
+### 7. 人間のレビューを受ける
 
-生成・更新した `CLAUDE.md` を確認してもらい、プロジェクト固有の追記があれば反映する。
+生成・更新した `CLAUDE.md` / `AGENTS.md` を確認してもらい、プロジェクト固有の追記があれば反映する。
 
 ## Common Rationalizations
 
@@ -152,19 +164,22 @@ allowed-tools: Read, Grep, Glob, Write, Edit
 | 「修正時のドキュメント更新は後でまとめて」 | 後回しはほぼ放置され、ドキュメントとコードが乖離する。変更と同時に更新する。 |
 | 「既存の CLAUDE.md を上書きでいい」 | 人が加えた記述を失う。索引とルールの節だけ更新し、手書き部分は保持する。 |
 | 「無いドキュメントも一応載せる」 | 実在しない参照は混乱の元。存在するものだけ載せる。 |
+| 「AGENTS.md は Codex を使う人だけでいい」 | チームや将来の自分がどのエージェントを使うかは分からない。同一内容で両方置き、更新も同時に行う。 |
 
 ## Red Flags
 
 - 「実装はドキュメントに沿う」「修正時はドキュメントも更新」のルールが書かれていない
 - 各ドキュメントの説明（役割・参照タイミング）が無い、または実在しないファイルを列挙している
-- 既存の CLAUDE.md を確認せず上書きしている
-- プロジェクトルートではない場所に置いている（Claude Code が読むのはルートの `CLAUDE.md`）
+- 既存の CLAUDE.md / AGENTS.md を確認せず上書きしている
+- プロジェクトルートではない場所に置いている（エージェントが読むのはルートの `CLAUDE.md` / `AGENTS.md`）
+- CLAUDE.md と AGENTS.md の内容が食い違っている（片方だけ更新した）
 
 ## Verification
 
 実装フェーズに進む前に確認する:
 
 - [ ] プロジェクトルートに `CLAUDE.md` が作成/更新された
+- [ ] プロジェクトルートに `AGENTS.md` が同一内容で作成/更新された
 - [ ] 実在する各設計ドキュメントの説明（役割・参照タイミング）が記載されている
 - [ ] 「実装はドキュメントに沿って行う」原則が明記されている
 - [ ] 「修正時はコードとドキュメントを一緒に更新する」ルールが明記されている
