@@ -1,0 +1,13 @@
+{
+  "name": "design-coding",
+  "version": "1.3.0",
+  "description": "番号付きの設計→実装ワークフロー（要件定義→設計→CLAUDE.md/AGENTS.md生成→実装→テスト→レビュー→README整備）を、スキル・フックとして提供するプラグイン（Codex 用マニフェスト）。設計フェーズで思想・ディレクトリ構造・タスク分解まで文書化する。",
+  "author": {
+    "name": "KuwadaKouhei",
+    "email": "kuwada.k3205@gmail.com"
+  },
+  "homepage": "https://github.com/KuwadaKouhei/design-coding",
+  "license": "MIT",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json"
+}

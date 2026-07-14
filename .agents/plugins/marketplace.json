@@ -1,0 +1,19 @@
+{
+  "name": "kuwada-plugins",
+  "interface": {
+    "displayName": "Kuwada Plugins"
+  },
+  "plugins": [
+    {
+      "name": "design-coding",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

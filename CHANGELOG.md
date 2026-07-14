@@ -3,6 +3,23 @@
 このプラグインの変更履歴。プラグインに変更を加えたら `.claude-plugin/plugin.json` の
 `version` を上げ、本ファイルに追記する（[Keep a Changelog](https://keepachangelog.com/ja/) 準拠・[SemVer](https://semver.org/lang/ja/)）。
 
+## [1.3.0] - 2026-07-14
+
+### Added
+- **Codex 対応**: Codex 用プラグインマニフェスト（`.codex-plugin/plugin.json`）と
+  マーケットプレイス（`.agents/plugins/marketplace.json`）を同梱。スキル・フックは
+  Claude Code と共通の実体を参照する（Agent Skills 標準／Claude 互換フックスキーマ）
+- `design-coding-workflow` スキル: スラッシュコマンドが使えない環境（Codex 等）向けの
+  ワークフロー入口。依頼を番号付きフェーズの各スキルへ振り分け、ペルソナ定義（`agents/*.md`）を
+  ロールとして引き受ける
+- 整合性チェックに Codex マニフェストの検証を追加（必須キー・Claude 側との name/version 同期・
+  参照パスの実在・マーケットプレイスのエントリ対応）
+
+### Changed
+- STEP3（`/3-claude-md`）が `CLAUDE.md` に加えて **同一内容の `AGENTS.md`** も生成するように変更
+  （Codex 等 AGENTS.md を読むエージェント向け。以降は両ファイルを同時更新する運用）
+- README に Codex の導入手順と Claude Code ↔ Codex の対応表を追加
+
 ## [1.2.0] - 2026-07-03
 
 ### Added

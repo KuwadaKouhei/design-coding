@@ -40,7 +40,13 @@ def frontmatter(path):
 
 # ---- 1. JSON ファイルの妥当性 ----
 parsed = {}
-for rel in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "hooks/hooks.json"):
+for rel in (
+    ".claude-plugin/plugin.json",
+    ".claude-plugin/marketplace.json",
+    ".codex-plugin/plugin.json",
+    ".agents/plugins/marketplace.json",
+    "hooks/hooks.json",
+):
     p = ROOT / rel
     if not p.exists():
         err(f"{rel}: ファイルが存在しない")
@@ -54,6 +60,28 @@ plugin = parsed.get(".claude-plugin/plugin.json", {})
 for key in ("name", "version", "description"):
     if not plugin.get(key):
         err(f"plugin.json: 必須キー '{key}' が無い")
+
+# Codex 用マニフェスト（.codex-plugin/plugin.json）: 必須キー・Claude 側との同期・参照パスの実在
+codex = parsed.get(".codex-plugin/plugin.json", {})
+for key in ("name", "version", "description"):
+    if not codex.get(key):
+        err(f".codex-plugin/plugin.json: 必須キー '{key}' が無い")
+if plugin.get("name") and codex.get("name") and plugin["name"] != codex["name"]:
+    err(f"plugin.json: name が不一致（claude={plugin['name']} / codex={codex['name']}）")
+if plugin.get("version") and codex.get("version") and plugin["version"] != codex["version"]:
+    err(f"plugin.json: version が不一致（claude={plugin['version']} / codex={codex['version']}）。両マニフェストを同時に上げる")
+for key in ("skills", "hooks"):
+    val = codex.get(key)
+    if isinstance(val, str):
+        rel_path = val[2:] if val.startswith("./") else val
+        if not (ROOT / rel_path).exists():
+            err(f".codex-plugin/plugin.json: '{key}' が参照する {val} が存在しない")
+
+# Codex 用マーケットプレイス（.agents/plugins/marketplace.json）: プラグイン名の対応
+codex_mp = parsed.get(".agents/plugins/marketplace.json", {})
+mp_names = [e.get("name") for e in codex_mp.get("plugins", [])]
+if codex.get("name") and codex["name"] not in mp_names:
+    err(f".agents/plugins/marketplace.json: plugins に '{codex.get('name')}' のエントリが無い")
 
 # hooks.json が参照するスクリプトの実在
 for event, entries in parsed.get("hooks/hooks.json", {}).get("hooks", {}).items():
