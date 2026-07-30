@@ -9,6 +9,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
@@ -61,27 +62,87 @@ for key in ("name", "version", "description"):
     if not plugin.get(key):
         err(f"plugin.json: 必須キー '{key}' が無い")
 
-# Codex 用マニフェスト（.codex-plugin/plugin.json）: 必須キー・Claude 側との同期・参照パスの実在
+# Codex 用マニフェスト（.codex-plugin/plugin.json）: Codex ingestion contract の主要項目
 codex = parsed.get(".codex-plugin/plugin.json", {})
-for key in ("name", "version", "description"):
+codex_allowed_keys = {
+    "id", "name", "version", "description", "skills", "apps", "mcpServers",
+    "interface", "author", "homepage", "repository", "license", "keywords",
+}
+for key in sorted(set(codex) - codex_allowed_keys):
+    err(f".codex-plugin/plugin.json: Codex 非対応フィールド '{key}' がある")
+for key in ("name", "version", "description", "author", "interface"):
     if not codex.get(key):
         err(f".codex-plugin/plugin.json: 必須キー '{key}' が無い")
+if codex.get("version") and not re.fullmatch(
+    r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
+    r"(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?"
+    r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?",
+    codex["version"],
+):
+    err(".codex-plugin/plugin.json: version が SemVer 形式ではない")
+if isinstance(codex.get("author"), dict) and not codex["author"].get("name"):
+    err(".codex-plugin/plugin.json: author.name が無い")
 if plugin.get("name") and codex.get("name") and plugin["name"] != codex["name"]:
     err(f"plugin.json: name が不一致（claude={plugin['name']} / codex={codex['name']}）")
 if plugin.get("version") and codex.get("version") and plugin["version"] != codex["version"]:
     err(f"plugin.json: version が不一致（claude={plugin['version']} / codex={codex['version']}）。両マニフェストを同時に上げる")
-for key in ("skills", "hooks"):
+for key in ("skills",):
     val = codex.get(key)
     if isinstance(val, str):
         rel_path = val[2:] if val.startswith("./") else val
         if not (ROOT / rel_path).exists():
             err(f".codex-plugin/plugin.json: '{key}' が参照する {val} が存在しない")
 
-# Codex 用マーケットプレイス（.agents/plugins/marketplace.json）: プラグイン名の対応
+interface = codex.get("interface", {})
+if isinstance(interface, dict):
+    for key in (
+        "displayName", "shortDescription", "longDescription", "developerName",
+        "category", "capabilities", "defaultPrompt",
+    ):
+        if not interface.get(key):
+            err(f".codex-plugin/plugin.json: interface.{key} が無い")
+    capabilities = interface.get("capabilities")
+    if capabilities is not None and (
+        not isinstance(capabilities, list)
+        or not all(isinstance(value, str) and value.strip() for value in capabilities)
+    ):
+        err(".codex-plugin/plugin.json: interface.capabilities は空でない文字列の配列にする")
+    prompts = interface.get("defaultPrompt")
+    if isinstance(prompts, list) and (
+        len(prompts) > 3
+        or any(len(prompt) > 128 for prompt in prompts if isinstance(prompt, str))
+    ):
+        err(".codex-plugin/plugin.json: interface.defaultPrompt は3件以下・各128文字以下にする")
+    for key in ("websiteURL", "privacyPolicyURL", "termsOfServiceURL"):
+        value = interface.get(key)
+        if value:
+            parsed_url = urlparse(value)
+            if parsed_url.scheme != "https" or not parsed_url.netloc:
+                err(f".codex-plugin/plugin.json: interface.{key} は絶対 https URL にする")
+    color = interface.get("brandColor")
+    if color and not re.fullmatch(r"#[0-9A-Fa-f]{6}", color):
+        err(".codex-plugin/plugin.json: interface.brandColor は #RRGGBB 形式にする")
+
+# Codex 用マーケットプレイス: プラグイン名・source・policy の対応
 codex_mp = parsed.get(".agents/plugins/marketplace.json", {})
-mp_names = [e.get("name") for e in codex_mp.get("plugins", [])]
+mp_entries = codex_mp.get("plugins", [])
+mp_names = [e.get("name") for e in mp_entries]
 if codex.get("name") and codex["name"] not in mp_names:
     err(f".agents/plugins/marketplace.json: plugins に '{codex.get('name')}' のエントリが無い")
+for entry in mp_entries:
+    source = entry.get("source")
+    if not isinstance(source, dict) or source.get("source") != "local" or not source.get("path"):
+        err(f".agents/plugins/marketplace.json: '{entry.get('name')}' の source が不正")
+    policy = entry.get("policy")
+    if not isinstance(policy, dict):
+        err(f".agents/plugins/marketplace.json: '{entry.get('name')}' の policy が無い")
+        continue
+    if policy.get("installation") not in {"NOT_AVAILABLE", "AVAILABLE", "INSTALLED_BY_DEFAULT"}:
+        err(f".agents/plugins/marketplace.json: '{entry.get('name')}' の policy.installation が不正")
+    if policy.get("authentication") not in {"ON_INSTALL", "ON_USE"}:
+        err(f".agents/plugins/marketplace.json: '{entry.get('name')}' の policy.authentication が不正")
+    if not entry.get("category"):
+        err(f".agents/plugins/marketplace.json: '{entry.get('name')}' の category が無い")
 
 # hooks.json が参照するスクリプトの実在
 for event, entries in parsed.get("hooks/hooks.json", {}).get("hooks", {}).items():

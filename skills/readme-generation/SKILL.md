@@ -33,7 +33,7 @@ allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 - マニフェストの scripts・Makefile・タスクランナ — コマンド一覧
 - 実ディレクトリ（`Glob`/`Bash(ls)`）— ディレクトリ構成
 - `docs/FEASIBILITY.md` のリスク・既知の問題 — トラブルシューティングの種
-- `docs/` 配下の各ドキュメント・`CLAUDE.md` — ドキュメントの説明とリンク
+- `docs/` 配下の各ドキュメント・`CLAUDE.md`・`AGENTS.md` — ドキュメントの説明とリンク
 
 ### 2. 技術スタックのバッジ（shields.io）を作る
 
@@ -147,6 +147,7 @@ cp .env.example .env   # 値を設定
 | [docs/DATABASE.md](docs/DATABASE.md) | DB設計・ER図 |
 | [docs/reviews/](docs/reviews/) | レビュー・監査結果（タスク単位の REVIEW-<ID>.md） |
 | [CLAUDE.md](CLAUDE.md) | Claude Code 向けプロジェクトメモリ |
+| [AGENTS.md](AGENTS.md) | Codex 向けプロジェクト指示 |
 
 > 上表のうち**実在するファイルのみ**記載・リンクする。
 ````
@@ -190,5 +191,5 @@ cp .env.example .env   # 値を設定
 
 ## フェーズ完了
 
-これでワークフロー（要件定義 → 設計 → CLAUDE.md → 実装 → テスト → レビュー → README整備）が完了する。
+これでワークフロー（要件定義 → 設計 → CLAUDE.md / AGENTS.md → 実装 → テスト → レビュー → README整備）が完了する。
 以降、技術・コマンド・ドキュメントが変わったら README も更新する（生きた文書）。

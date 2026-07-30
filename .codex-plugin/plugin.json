@@ -1,13 +1,40 @@
 {
   "name": "design-coding",
-  "version": "1.4.0",
-  "description": "番号付きの設計→実装ワークフロー（要件定義→設計→CLAUDE.md/AGENTS.md生成→実装→テスト→レビュー→README整備）を、スキル・フックとして提供するプラグイン（Codex 用マニフェスト）。設計フェーズで思想・ディレクトリ構造・タスク分解まで文書化する。",
+  "version": "1.4.1",
+  "description": "番号付きの設計→実装ワークフロー（要件定義→設計→CLAUDE.md/AGENTS.md生成→実装→テスト→レビュー→README整備）を Codex スキルとして提供するプラグイン。設計思想・ディレクトリ構造・タスク分解まで文書化する。",
   "author": {
     "name": "KuwadaKouhei",
     "email": "kuwada.k3205@gmail.com"
   },
   "homepage": "https://github.com/KuwadaKouhei/design-coding",
+  "repository": "https://github.com/KuwadaKouhei/design-coding",
   "license": "MIT",
+  "keywords": [
+    "codex",
+    "software-design",
+    "development-workflow",
+    "requirements",
+    "code-review"
+  ],
   "skills": "./skills/",
-  "hooks": "./hooks/hooks.json"
+  "interface": {
+    "displayName": "Design Coding",
+    "shortDescription": "要件定義から実装・レビューまでを段階的に進行",
+    "longDescription": "要件定義、実現可能性調査、設計思想、技術選定、アーキテクチャ、タスク分解、実装、テスト、レビュー、README 整備を番号付きフェーズで進める開発ワークフローです。",
+    "developerName": "KuwadaKouhei",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/KuwadaKouhei/design-coding",
+    "defaultPrompt": [
+      "design-coding ワークフローを STEP1 の要件定義から開始して",
+      "design-coding の現在地を確認して次のフェーズへ進めて",
+      "設計済みタスクの実装・テスト・レビューを進めて"
+    ],
+    "brandColor": "#2563EB",
+    "screenshots": []
+  }
 }

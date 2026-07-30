@@ -8,7 +8,7 @@ allowed-tools: Read, Grep, Glob, Bash
 
 ## Overview
 
-「今どのフェーズまで終わっていて、次に何をすべきか」を、`docs/` 配下の成果物（と CLAUDE.md）の
+「今どのフェーズまで終わっていて、次に何をすべきか」を、`docs/` 配下の成果物（と CLAUDE.md / AGENTS.md）の
 **実在**から自動判定する。手動の進捗ファイルを持たないので状態が古くならない。
 `/status` は判定結果を表示するだけ、`/next` は最初の未完了フェーズへ誘導・起動する。
 
@@ -31,7 +31,7 @@ allowed-tools: Read, Grep, Glob, Bash
 | 2-④ | DB設計（任意） | `/2c-db-design` | `docs/DATABASE.md`（永続データがある場合のみ必須） |
 | 2-⑤ | ディレクトリ構造設計 | `/2d-directory-structure` | `docs/DIRECTORY_STRUCTURE.md` |
 | 2-⑥ | タスク分解 | `/2e-tasks` | `docs/TASKS.md` |
-| 3 | CLAUDE.md生成 | `/3-claude-md` | ルートの `CLAUDE.md` |
+| 3 | CLAUDE.md / AGENTS.md生成 | `/3-claude-md` | ルートの `CLAUDE.md`・`AGENTS.md` |
 | 4 | 実装 | `/4-implement` | `docs/TASKS.md` の全タスクがマージ済み（タスク状態で判定） |
 | 5 | テスト | `/5-test` | テストファイルの存在（緩い判定） |
 | 6 | レビュー・監査 | `/6-review` | `docs/reviews/REVIEW-<タスクID>.md`（当該タスク分） |
@@ -41,7 +41,7 @@ allowed-tools: Read, Grep, Glob, Bash
 
 ### 1. 成果物の有無を調べる
 
-- `Glob`/`Bash(ls)` で上表のファイルの実在を確認する（`docs/` と ルート `CLAUDE.md`）。
+- `Glob`/`Bash(ls)` で上表のファイルの実在を確認する（`docs/` と ルート `CLAUDE.md`・`AGENTS.md`）。
 - **実装は `docs/TASKS.md` のタスク状態で判定する**（マージ済み数 / 全タスク数）。`docs/TASKS.md` があれば
   状態列（✅マージ済み）を数え、「タスク n/m 完了・次は T0x」を示す。無ければ緩く判定し「要手動確認」と書く。
 - テストは緩く判定する（例: テストディレクトリ・テストファイルの有無）。
@@ -68,7 +68,7 @@ allowed-tools: Read, Grep, Glob, Bash
    －  ④DB設計           （永続データが必要な場合のみ）
    ⬜ ⑤ディレクトリ構造  docs/DIRECTORY_STRUCTURE.md
    ⬜ ⑥タスク分解        docs/TASKS.md
-⬜ STEP3 CLAUDE.md生成   CLAUDE.md
+⬜ STEP3 プロジェクト指示生成   CLAUDE.md / AGENTS.md
 ⬜ STEP4 実装            docs/TASKS.md（例: 2/5 タスクがマージ済み・次は T03）
 ⬜ STEP5 テスト          （要手動確認）
 ⬜ STEP6 レビュー・監査   docs/reviews/

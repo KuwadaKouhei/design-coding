@@ -1,6 +1,6 @@
 ---
 name: design-coding-workflow
-description: 番号付きワークフロー（要件定義→設計→CLAUDE.md/AGENTS.md生成→実装→テスト→レビュー→README整備）全体の入口スキル。主に Codex など、スラッシュコマンドが使えないエージェント向け。「ワークフローを開始/再開したい」「STEP1（要件定義）から始めたい」「設計フェーズを進めたい」「今どこまで終わった？」「次のフェーズに進んで」といった依頼で発動し、該当フェーズのスキルへ誘導・実行する。Use as the entry point for the numbered design→implementation workflow in agents without slash commands (e.g. Codex); routes each request to the right phase skill in order.
+description: 番号付きワークフロー（要件定義→設計→CLAUDE.md/AGENTS.md生成→実装→テスト→レビュー→README整備）全体の入口スキル。主に Codex で「ワークフローを開始/再開したい」「STEP1（要件定義）から始めたい」「設計フェーズを進めたい」「今どこまで終わった？」「次のフェーズに進んで」といった依頼で発動し、該当フェーズのスキルへ誘導・実行する。Use as the Codex entry point for the numbered design→implementation workflow; routes each request to the right phase skill in order.
 ---
 
 # ワークフロー入口（design-coding Workflow Entry）
@@ -8,12 +8,12 @@ description: 番号付きワークフロー（要件定義→設計→CLAUDE.md/
 ## Overview
 
 本プラグインのワークフローは、Claude Code では番号付きスラッシュコマンド（`/1-requirements` など）で
-フェーズを進める。**Codex などコマンド機構を持たないエージェントでは、本スキルがその代わりの入口**になる。
+フェーズを進める。**Codex では、本スキルを番号付きフェーズの共通入口**として使う。
 依頼内容から該当フェーズを判定し、下表の対応するスキルを（必要ならペルソナ定義を読み込んだうえで）実行する。
 
 ## When to Use
 
-- スラッシュコマンドが使えない環境（Codex 等）でこのワークフローを開始・再開・続行するとき
+- Codex でこのワークフローを開始・再開・続行するとき
 - 「STEP◯をやって」「要件定義から」「次のフェーズへ」「現在地を教えて」のような依頼を受けたとき
 
 Claude Code では原則コマンド（`/1-requirements` 〜 `/7-readme`・`/status`・`/next`）を使う。
@@ -50,7 +50,7 @@ Claude Code では原則コマンド（`/1-requirements` 〜 `/7-readme`・`/sta
 
 ### 2. ペルソナ定義を読み込む
 
-Codex には Claude Code のような名前付きサブエージェント機構が無いため、**ペルソナはロール指示として
+Codex はプラグインの `agents/` を名前付きエージェントとして自動登録しないため、**ペルソナはロール指示として
 自分で引き受ける**。本プラグインのインストールディレクトリ直下 `agents/` （本スキルファイルの2階層上）
 にある該当ペルソナの Markdown を読み、その役割・行動原則に従って以降を進める。
 読めない場合はスキル本文の手順のみで進めてよい（ペルソナは品質を上げる補助であり必須ではない）。

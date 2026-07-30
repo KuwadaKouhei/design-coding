@@ -3,12 +3,23 @@
 このプラグインの変更履歴。プラグインに変更を加えたら `.claude-plugin/plugin.json` の
 `version` を上げ、本ファイルに追記する（[Keep a Changelog](https://keepachangelog.com/ja/) 準拠・[SemVer](https://semver.org/lang/ja/)）。
 
+## [1.4.1] - 2026-07-30
+
+### Fixed
+- Codex が受理しない `hooks` フィールドを `.codex-plugin/plugin.json` から削除し、必須の
+  `interface` メタデータ（表示名・説明・カテゴリ・能力・初期プロンプト）を追加
+- Codex マーケットプレイスの `policy.authentication` を追加
+- 整合性チェックで Codex 非対応フィールド、UI メタデータ、SemVer、マーケットプレイスポリシーを検証
+- README のフック互換性に関する誤記を修正。`hooks/` は Claude Code 専用であり、Codex では
+  スキル内ルールと承認境界を使うことを明記
+- 実装・テスト・進捗判定・README生成スキルで `AGENTS.md` を `CLAUDE.md` と同等に参照
+
 ## [1.4.0] - 2026-07-14
 
 ### Added
 - **Codex 対応**: Codex 用プラグインマニフェスト（`.codex-plugin/plugin.json`）と
-  マーケットプレイス（`.agents/plugins/marketplace.json`）を同梱。スキル・フックは
-  Claude Code と共通の実体を参照する（Agent Skills 標準／Claude 互換フックスキーマ）
+  マーケットプレイス（`.agents/plugins/marketplace.json`）を同梱。スキルは
+  Claude Code と共通の実体を参照する
 - `design-coding-workflow` スキル: スラッシュコマンドが使えない環境（Codex 等）向けの
   ワークフロー入口。依頼を番号付きフェーズの各スキルへ振り分け、ペルソナ定義（`agents/*.md`）を
   ロールとして引き受ける

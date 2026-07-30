@@ -1,10 +1,10 @@
 # Web開発ワークフロー Skills / Commands
 
-Web開発の **「要件定義 → 設計 → 実装 → テスト → レビュー・監査 → README整備」** を Claude Code の
-スラッシュコマンド・スキル・専門ペルソナ（サブエージェント）として体系化したものです。対象は Web エンジニア。
+Web開発の **「要件定義 → 設計 → 実装 → テスト → レビュー・監査 → README整備」** を Claude Code / Codex の
+スキルとワークフローとして体系化したものです。対象は Web エンジニア。
 [agent-skills](https://github.com/addyosmani/agent-skills) を参考にしています。
 
-**Claude Code と Codex の両方に対応**しています（スキル・フックは共通、マニフェストを両形式で同梱）。
+**Claude Code と Codex の両方に対応**しています（スキルは共通、マニフェストを両形式で同梱）。
 Codex での導入・使い方は [Codex対応](#codex対応) を参照してください。
 
 ## 特徴: 設計フェーズで「思想」を明確化する
@@ -108,7 +108,7 @@ CLAUDE.md生成で作成・更新した `docs/`（とルートの `CLAUDE.md`）
 ## 導入方法
 
 このワークフローは Claude Code / Codex の**プラグイン**として配布します（Claude Code は
-`.claude-plugin/plugin.json`、Codex は `.codex-plugin/plugin.json` を参照。実体のスキル・フックは共通）。
+`.claude-plugin/plugin.json`、Codex は `.codex-plugin/plugin.json` を参照。実体のスキルは共通）。
 `commands/`・`skills/`・`agents/` を**リポジトリ直下**に置く公式準拠（カノニカル）構成で、同梱の
 **マーケットプレイス**（Claude Code: `.claude-plugin/marketplace.json` / Codex:
 `.agents/plugins/marketplace.json`）を git 経由で追加すれば、各プロジェクトへ
@@ -152,7 +152,8 @@ Codex 内のスラッシュコマンド（または `codex plugin marketplace ad
 /plugin marketplace upgrade
 ```
 
-Codex にはスラッシュコマンド相当の機構が無いため、フェーズの起動は**スキル**で行います。
+Codex ではフェーズの起動を**スキル**で行います。`commands/` の定義もインストール時に移行スキルとして
+取り込まれますが、Codex 向けの安定した入口として次の共通スキルを用意しています。
 入口は `$design-coding-workflow`（ワークフロー入口スキル）で、「STEP1から始めたい」「次のフェーズへ」
 などの依頼を該当フェーズのスキルへ振り分けます。各フェーズのスキル（`$requirements-definition` 等）を
 `$スキル名` で直接呼び出す・タスク内容から暗黙起動させることもできます。詳細は次節の対応表を参照してください。
@@ -168,25 +169,25 @@ Codex にはスラッシュコマンド相当の機構が無いため、フェ�
 
 ## Codex対応
 
-Codex は Claude Code と同じ [Agent Skills 標準](https://developers.openai.com/codex/skills)（`SKILL.md`）と
-Claude 互換のフックスキーマを採用しているため、**スキルとフックはそのまま共通**で動きます。
-機構が異なる部分は次のように対応させています。
+Codex は `SKILL.md` 形式のスキルを読み込めるため、**フェーズごとのスキルは Claude Code と共通**です。
+一方、Claude Code のフックは Codex プラグインマニフェストの対象外です。機構が異なる部分は次のように
+対応させています。
 
 | 構成要素 | Claude Code | Codex |
 |---|---|---|
 | マニフェスト | `.claude-plugin/plugin.json` | `.codex-plugin/plugin.json`（バージョンは常に同期） |
 | マーケットプレイス | `.claude-plugin/marketplace.json` | `.agents/plugins/marketplace.json` |
 | スキル（`skills/`） | そのまま利用 | そのまま利用（`$スキル名` で明示呼び出し／暗黙起動） |
-| コマンド（`commands/`） | `/design-coding:1-requirements` 等 | コマンド機構なし → 入口スキル `design-coding-workflow` が番号付きフェーズへ振り分け |
-| ペルソナ（`agents/`） | `Agent` ツールでサブエージェント起動 | 名前付きサブエージェント機構なし → スキルが `agents/*.md` を読み、その役割を引き受ける |
-| フック（`hooks/hooks.json`） | PreToolUse / SessionStart で強制 | 同一ファイルを参照（Claude 互換スキーマ・`CLAUDE_PLUGIN_ROOT` 互換） |
+| コマンド（`commands/`） | `/design-coding:1-requirements` 等 | 移行スキルとして取り込み。通常は入口スキル `design-coding-workflow` を利用 |
+| ペルソナ（`agents/`） | `Agent` ツールでサブエージェント起動 | スキルが `agents/*.md` をロール指示として読み、その役割を引き受ける |
+| フック（`hooks/hooks.json`） | PreToolUse / SessionStart で強制 | 非対応。安全ルールは各スキルの手順と Codex の承認境界で運用 |
 | プロジェクトメモリ | `CLAUDE.md` | `AGENTS.md`（STEP3 が**同一内容で両方**を生成・以降も同時更新） |
 
-> 制限事項: フックの動作検証は Claude Code 上で行っています。Codex ではツール名・イベントの互換レイヤを
-> 経由するため、環境によっては一部フック（例: SessionStart の現在地表示）が発火しないことがあります。
-> また `/auto-pilot` は `gh` CLI とフックの組み合わせを前提とするため、Codex での利用は想定していません。
+> 制限事項: Codex では `.env` アクセス拒否、セッション開始時の現在地表示、Git 操作ガードを
+> フックで強制できません。また `/auto-pilot` は `gh` CLI と Claude Code フックの組み合わせを
+> 前提とするため、Codex での利用は想定していません。
 
-## 同梱フック（ガードレール）
+## 同梱フック（Claude Code 用ガードレール）
 
 ワークフローの禁止事項をプロンプト任せにせず、ツールレベルで強制する PreToolUse フック（`hooks/`）を同梱しています。
 
@@ -282,7 +283,7 @@ auto-pilot      # 【自動運転】残タスクを 実装→PR→マージ承�
 │   ├── plugin.json                  # プラグイン定義（name=design-coding。コンポーネントは root を自動走査）
 │   └── marketplace.json             # マーケットプレイス（/plugin marketplace add で参照）
 ├── .codex-plugin/                   # プラグイン配布用メタデータ（Codex）
-│   └── plugin.json                  # プラグイン定義（skills/・hooks/ を明示参照。version は Claude 側と同期）
+│   └── plugin.json                  # プラグイン定義（skills/ と UI 情報を定義。version は Claude 側と同期）
 ├── .agents/
 │   └── plugins/
 │       └── marketplace.json         # Codex 用マーケットプレイス（/plugin marketplace add で参照）
@@ -320,8 +321,9 @@ auto-pilot      # 【自動運転】残タスクを 実装→PR→マージ承�
 │   ├── review-and-audit/SKILL.md
 │   ├── readme-generation/SKILL.md
 │   ├── workflow-status/SKILL.md     # status・next が共用
-│   ├── design-coding-workflow/SKILL.md # ワークフロー入口（Codex などコマンド非対応環境向け）
+│   ├── design-coding-workflow/SKILL.md # Codex 向けワークフロー入口
 │   └── auto-pilot/SKILL.md          # 自動運転（/auto-pilot）
+├── hooks/                           # Claude Code 用フック（Codex では読み込まれない）
 └── agents/                          # 実行ペルソナ（サブエージェント）
     ├── requirements-analyst.md
     ├── feasibility-researcher.md
